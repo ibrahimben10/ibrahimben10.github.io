@@ -6,6 +6,18 @@
 <title>Ibrahim Ben Yakhlef</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Portfolio d'Ibrahim Ben Yakhlef, élève-ingénieur en Sciences du Numérique à l'ENSEEIHT (N7), Toulouse.">
+<link rel="canonical" href="https://ibrahimben10.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F6F5F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090b12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ibrahimben10.github.io/">
+<meta property="og:title" content="Ibrahim Ben Yakhlef · Élève-ingénieur, ENSEEIHT">
+<meta property="og:description" content="Portfolio d'Ibrahim Ben Yakhlef, élève-ingénieur en Sciences du Numérique à l'ENSEEIHT (N7), Toulouse.">
+<meta property="og:image" content="https://ibrahimben10.github.io/assets/photo.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -224,6 +236,16 @@ footer .inner{padding-block:32px 40px; display:flex; flex-wrap:wrap; justify-con
 @media(prefers-reduced-motion:reduce){.work-card:hover .mock-window{transform:rotate(-3deg)}}
 
 .art-pacman{background:radial-gradient(ellipse at center,#25295c,#10172d 75%)}
+
+/* Polish pass: browser surfaces, balanced grids, nav scroll affordance */
+::selection{background:var(--accent);color:var(--accent-ink)}
+html{accent-color:var(--accent)}
+.skills .skillgroup:nth-child(4){grid-column:span 2}
+#projects .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+#projects .project:not(.work-0){align-self:stretch}
+@media(max-width:900px){.skills .skillgroup:nth-child(n){grid-column:auto}.skills .skillgroup:last-child{grid-column:1/-1}}
+@media(max-width:760px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:28px}}
+@media(max-width:560px){#projects .projects{grid-template-columns:minmax(0,1fr)}.skills .skillgroup:nth-child(n){grid-column:auto}}
 </style>
 </head>
 <body>
