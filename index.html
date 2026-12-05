@@ -1,643 +1,511 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ibrahim Ben Yakhlef</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Portfolio d'Ibrahim Ben Yakhlef, élève-ingénieur en Sciences du Numérique à l'ENSEEIHT (N7), Toulouse.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: sticky top bar; hero = name + portrait over a running ECG trace (the TIPE's signal);
-   then full-width bands, each with a mono label rail and a content column. */
-:root{
-  --bg:#F6F5F9; --surface:#FFFFFF; --fg:#17151F; --muted:#5C586A; --line:#DEDAE8;
-  --accent:#5B4A9B; --accent-ink:#FFFFFF; --accent-soft:#ECE8F8; --trace:#5B4A9B;
-  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
-  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-  --max:1080px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121019; --surface:#1B1824; --fg:#EDEBF3; --muted:#A7A2B7; --line:#2E2A3B;
-  --accent:#B6A7F0; --accent-ink:#17121F; --accent-soft:#272238; --trace:#B6A7F0; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121019; --surface:#1B1824; --fg:#EDEBF3; --muted:#A7A2B7; --line:#2E2A3B;
-  --accent:#B6A7F0; --accent-ink:#17121F; --accent-soft:#272238; --trace:#B6A7F0; color-scheme:dark}
-
-[hidden]{display:none !important}
-/* Language switch: every bilingual string exists twice, the inactive one is hidden */
-html[lang="fr"] [data-l="en"], html[lang="en"] [data-l="fr"]{display:none !important}
-
-html{scroll-behavior:smooth; scroll-padding-top:72px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--body); font-size:17px; line-height:1.6}
-h1,h2,h3,p,ul,ol,figure{margin:0}
-h1,h2,h3{font-family:var(--display); text-wrap:balance; line-height:1.1}
-p{text-wrap:pretty}
-a{color:var(--accent); text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.inner{max-width:var(--max); margin:0 auto; padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px))}
-
-/* Top bar */
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg)}
-.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.bar .inner{display:flex; align-items:center; gap:20px; min-height:60px; flex-wrap:wrap; padding-block:6px}
-.brand{font-family:var(--display); font-weight:800; font-size:18px; color:var(--fg); text-decoration:none; letter-spacing:-.01em}
-.brand span{color:var(--accent)}
-.nav{display:flex; gap:4px 18px; flex-wrap:wrap; margin-left:auto; font-size:14.5px}
-.nav a{color:var(--muted); text-decoration:none; padding:6px 0}
-.nav a:hover{color:var(--fg)}
-.lang{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px}
-.lang button{font-family:var(--mono); font-size:13px; border:0; background:transparent; color:var(--muted); min-width:40px; min-height:32px; border-radius:999px; cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
-.theme{display:inline-grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--fg); cursor:pointer; padding:0}
-.theme:hover{border-color:var(--accent); color:var(--accent)}
-.theme svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.theme .i-moon path{fill:currentColor; stroke:none}
-.theme .i-sun{display:none}
-:root[data-theme="dark"] .theme .i-sun{display:block}
-:root[data-theme="dark"] .theme .i-moon{display:none}
-@media (max-width:760px){.nav{order:3; width:100%; margin-left:0; overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px}.nav a{white-space:nowrap}.theme{margin-left:auto}}
-
-/* Hero */
-.hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
-.hero .inner{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:48px; align-items:center; padding-block:72px 112px; position:relative; z-index:1}
-.kicker{font-family:var(--mono); font-size:13.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
-.hero h1{font-size:clamp(46px, 8vw, 92px); font-weight:800; letter-spacing:-.03em; margin:14px 0 20px}
-.hero h1 .l2{display:block; color:var(--muted); font-weight:400}
-.tagline{font-size:20px; max-width:32em}
-.where{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:22px; font-family:var(--mono); font-size:14px; color:var(--muted)}
-.cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
-.btn{display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 20px; border-radius:999px; font-weight:500; font-size:15.5px; text-decoration:none; border:1px solid var(--accent); color:var(--accent); background:transparent}
-.btn.solid{background:var(--accent); color:var(--accent-ink)}
-.btn:hover{filter:brightness(1.08)}
-.btn svg{width:18px; height:18px}
-.portrait{justify-self:end; width:100%; max-width:300px}
-.portrait img{display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 28%; border-radius:18px; background:#fff}
-.ecg{position:absolute; left:0; right:0; bottom:18px; height:90px; z-index:0; pointer-events:none}
-.ecg svg{width:100%; height:100%; display:block}
-.ecg path{fill:none; stroke:var(--trace); stroke-width:2; opacity:.55; stroke-linejoin:round}
-.ecg .sweep{stroke-dasharray:2400; stroke-dashoffset:2400; animation:sweep 6s linear infinite}
-@keyframes sweep{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){.ecg .sweep{animation:none; stroke-dashoffset:0}}
-@media (max-width:760px){.hero .inner{grid-template-columns:minmax(0,1fr); padding-block:44px 100px; gap:32px}.portrait{justify-self:start; max-width:220px; order:-1}}
-
-/* Bands */
-.band{border-bottom:1px solid var(--line)}
-.band .inner{display:grid; grid-template-columns:200px minmax(0,1fr); gap:32px; padding-block:72px}
-.label{display:flex; flex-direction:column; gap:6px}
-.label .tag{font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
-.label h2{font-size:34px; font-weight:800; letter-spacing:-.02em}
-.content{display:flex; flex-direction:column; gap:36px; min-width:0}
-.sub{font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:14px}
-@media (max-width:760px){.band .inner{grid-template-columns:minmax(0,1fr); gap:20px; padding-block:52px}}
-
-/* Skills */
-.skills{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
-@media (max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
-.skillgroup{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
-.skills .skillgroup:last-child{grid-column:1 / -1}
-.skillgroup h3{font-size:17px; font-weight:600; margin-bottom:10px}
-.chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0}
-.chips li{font-family:var(--mono); font-size:13px; padding:4px 10px; border-radius:999px; background:var(--accent-soft)}
-
-/* Projects */
-.projects{display:grid; grid-template-columns:minmax(0,1fr); gap:20px}
-.project{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px; display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
-.project .top{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-family:var(--mono); font-size:13px; color:var(--muted)}
-.status{color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:1px 10px}
-.project h3{font-size:25px; font-weight:600}
-.project .q{font-style:italic; color:var(--muted)}
-.project ul{padding-left:20px; display:flex; flex-direction:column; gap:4px}
-.project ul.chips{flex-direction:row; padding-left:0; gap:8px}
-.project .note{font-size:14px; color:var(--muted)}
-.project .links{display:flex; gap:10px; flex-wrap:wrap}
-.project .links:empty{display:none}
-
-/* Coding photo */
-.coding{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
-.coding img{display:block; width:100%; max-height:460px; object-fit:cover; border-radius:16px}
-.coding figcaption{font-size:14px; color:var(--muted)}
-
-/* Timeline */
-.timeline{list-style:none; padding:0; display:flex; flex-direction:column}
-.timeline li{display:grid; grid-template-columns:130px minmax(0,1fr); gap:20px; padding:18px 0; border-top:1px solid var(--line)}
-.timeline li:first-child{border-top:0; padding-top:0}
-.when{font-family:var(--mono); font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:3px}
-.timeline h3{font-size:20px; font-weight:600}
-.timeline .place{color:var(--muted); font-size:15px}
-@media (max-width:480px){.timeline li{grid-template-columns:minmax(0,1fr); gap:2px}}
-
-/* Courses */
-.courses{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
-.sem{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; min-width:0}
-.sem h3{font-size:19px; font-weight:600; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
-.sem-state{font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.04em; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:0 9px}
-.sem dl{margin:0; display:flex; flex-direction:column; gap:6px}
-.sem dt{font-size:14.5px; font-weight:600; margin-top:8px}
-.sem dt:first-child{margin-top:0}
-.sem dd{margin:0}
-.note-sm{font-size:14px; color:var(--muted); margin-top:12px}
-@media (max-width:640px){.courses{grid-template-columns:minmax(0,1fr)}}
-
-/* Mobility */
-.mobility{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:28px; align-items:start}
-.dest{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
-.dest span{font-family:var(--display); font-size:22px; font-weight:600; padding:10px 18px; border-radius:12px; background:var(--accent-soft)}
-.langs{list-style:none; padding:0; display:flex; flex-direction:column; gap:12px}
-.langs li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center}
-.meter{grid-column:1 / -1; height:6px; border-radius:3px; background:var(--line); overflow:hidden}
-.meter i{display:block; height:100%; background:var(--accent); border-radius:3px}
-.lvl{font-family:var(--mono); font-size:13px; color:var(--muted)}
-@media (max-width:760px){.mobility{grid-template-columns:minmax(0,1fr)}}
-
-/* Engagement & activities */
-.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px}
-.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px}
-.card .when{display:block; margin-bottom:6px}
-.card h3{font-size:19px; font-weight:600; margin-bottom:6px}
-.card.wide{grid-column:1 / -1}
-
-/* Contact */
-.contact-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px}
-.cards.two{grid-template-columns:repeat(2, minmax(0,1fr))}
-@media (max-width:560px){.contact-list,.cards.two{grid-template-columns:minmax(0,1fr)}}
-.contact-item{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:4px; min-width:0}
-.contact-item .k{font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.contact-item .v{font-size:17px; font-weight:500; overflow-wrap:anywhere}
-.copy{align-self:flex-start; margin-top:6px; font-family:var(--mono); font-size:12.5px; border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:999px; padding:0 12px; min-height:32px; cursor:pointer}
-.copy:hover{border-color:var(--accent)}
-
-/* Video */
-.video-frame{position:relative; width:100%; max-width:100%; aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:#000; border:1px solid var(--line)}
-.video-frame video, .video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; object-fit:contain; background:#000}
-.video-frame.vertical{aspect-ratio:9/16; width:min(100%, 360px)}
-.video-caption{font-size:15px; color:var(--muted)}
-footer .inner{padding-block:32px 40px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:13px; color:var(--muted)}
-
-/* HYBRID PORTFOLIO REDESIGN */
-:root{--bg:#f5f6fa;--surface:#fff;--fg:#151824;--muted:#50586b;--line:#dce1ea;--accent:#4548c5;--accent-ink:#fff;--accent-soft:#e9eaff;--trace:#4548c5;--max:1180px;--glow:#dce7ff;--shadow:0 18px 55px #18254a0c}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090b12;--surface:#111522;--fg:#f1f3fc;--muted:#adb6cc;--line:#293146;--accent:#a5b4fc;--accent-ink:#101322;--accent-soft:#222a48;--trace:#67e8f9;--glow:#172646;--shadow:0 18px 55px #0004}}
-:root[data-theme="dark"]{--bg:#090b12;--surface:#111522;--fg:#f1f3fc;--muted:#adb6cc;--line:#293146;--accent:#a5b4fc;--accent-ink:#101322;--accent-soft:#222a48;--trace:#67e8f9;--glow:#172646;--shadow:0 18px 55px #0004}
-*{box-sizing:border-box}body{font-size:16px;line-height:1.7}.inner{padding-inline:max(28px,env(safe-area-inset-left,0px)) max(28px,env(safe-area-inset-right,0px))}.bar{backdrop-filter:blur(20px);background:color-mix(in srgb,var(--bg) 84%,transparent)}.bar .inner{min-height:74px}.brand{font-size:22px;letter-spacing:-.05em}.nav a{position:relative;font-size:14px}.nav a[aria-current="location"]{color:var(--accent);font-weight:600}.nav a[aria-current="location"]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);border-radius:3px}
-.hero{isolation:isolate;background:radial-gradient(ellipse at 82% 30%,var(--glow),transparent 55%),var(--bg)}.hero:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.24;mask-image:linear-gradient(110deg,transparent 18%,#000 85%);pointer-events:none}.hero .inner{min-height:min(760px,85svh);padding-block:90px 125px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:64px}.hero h1{font-size:clamp(54px,8vw,112px);letter-spacing:-.065em;line-height:.98;margin:24px 0 30px}.hero h1 .l2{color:var(--accent);font-weight:600}.kicker{display:inline-block;border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:99px;font-size:11px;letter-spacing:.07em}.tagline{font-size:clamp(17px,2vw,21px);line-height:1.65;color:var(--muted)}.where{font-size:12px}.portrait{max-width:365px;position:relative;padding:10px;border:1px solid var(--line);border-radius:32px;background:var(--surface);box-shadow:var(--shadow);transform:rotate(2deg)}.portrait img{border-radius:24px}.portrait:after{content:'N7 / 2026';position:absolute;bottom:22px;right:22px;padding:5px 12px;border-radius:99px;background:#101322;color:#fff;font:11px var(--mono)}.ecg{bottom:8px;height:85px;opacity:.8}.ecg path{stroke-width:1.8;vector-effect:non-scaling-stroke}.btn{min-height:46px;border-radius:12px;padding-inline:18px;border-color:var(--line);color:var(--fg);background:var(--surface);transition:transform .2s,box-shadow .2s,border-color .2s}.btn.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn:hover{filter:none;transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent)}
-.band .inner{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:82px}.label{gap:7px}.label .tag{font-size:12px;letter-spacing:.12em}.label h2{font-size:clamp(38px,5vw,64px);letter-spacing:-.055em}.content{gap:32px}.skills{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.skillgroup{grid-column:span 2;min-height:132px}.skills .skillgroup:first-child,.skills .skillgroup:nth-child(4){grid-column:span 4}.skills .skillgroup:last-child{grid-column:span 2}.skillgroup,.project,.sem,.card,.contact-item{border-radius:24px;padding:26px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s}.skillgroup:hover,.project:hover,.card:hover,.sem:hover,.contact-item:hover{transform:translateY(-4px);border-color:var(--accent)}.chips li{font-size:12px;padding:5px 11px}.skillgroup h3,.card h3{font-size:21px;letter-spacing:-.025em}.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.project{padding:32px;align-content:start;position:relative;overflow:hidden}.project:first-child{grid-column:1/-1;background:linear-gradient(125deg,var(--surface) 30%,var(--accent-soft));padding:40px}.project h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.035em}.project .top{font-size:12px}.project .q{font-style:normal}.coding img{border-radius:28px;max-height:420px;object-position:center}.timeline{position:relative;padding-left:28px;border-left:2px solid var(--line);gap:18px}.timeline li{position:relative;border:0;padding:16px 0!important;grid-template-columns:145px minmax(0,1fr)}.timeline li:before{content:'';position:absolute;left:-35px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}.timeline h3{font-size:23px}.video-frame.vertical{margin-inline:auto;width:min(100%,360px)}#video .video-caption{text-align:center}.video-frame{box-shadow:var(--shadow);border-radius:28px}.meter{height:8px}.contact-item .v{font-size:16px}footer .inner{padding-block:40px}.scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:100;pointer-events:none}.reveal-ready .reveal:not(.visible):not(:focus-within){opacity:0;transform:translateY(18px)}.reveal-ready .reveal{transition:opacity .55s ease,transform .55s ease,border-color .25s}
-@media(max-width:900px){.hero .inner{gap:32px}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills .skillgroup:nth-child(n){grid-column:auto}.skills .skillgroup:last-child{grid-column:1/-1}}
-@media(max-width:760px){html{scroll-padding-top:125px}.inner{padding-inline:20px}.bar .inner{gap:10px;min-height:62px}.nav{gap:16px}.hero .inner{grid-template-columns:minmax(0,1fr);min-height:auto;padding-block:48px 105px;gap:30px}.portrait{order:0;justify-self:start;max-width:260px;transform:none}.hero h1{font-size:clamp(46px,10vw,84px)}.band .inner{padding-block:54px}.projects{grid-template-columns:minmax(0,1fr)}.project,.project:first-child{padding:24px}.timeline li{grid-template-columns:minmax(0,1fr);gap:6px}.cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}.skills .skillgroup:nth-child(n){grid-column:auto}.cta{gap:8px}.btn{font-size:14px;padding-inline:13px}.skillgroup,.card,.sem,.contact-item{padding:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal-ready .reveal:not(.visible){opacity:1;transform:none}}
-@media print{.reveal-ready .reveal:not(.visible){opacity:1;transform:none}.scroll-progress{display:none}}
-
-/* Project gallery: original descriptions, illustrative artwork and expandable details */
-#projects .projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-#projects .work-card{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;background:var(--surface);border-radius:26px;min-width:0}
-#projects .work-card:hover{transform:translateY(-3px)}
-#projects .work-0{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
-.work-copy{padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.work-0 .work-copy{padding:34px}
-#projects .work-card h3{font-size:clamp(21px,2.1vw,29px);overflow-wrap:anywhere}
-#projects .work-0 h3{font-size:clamp(32px,4vw,48px)}
-#projects .work-card .q{font-size:15px;color:var(--muted)}
-#projects .work-copy>p{font-size:15px;line-height:1.6}
-#projects .work-card .top{font-size:11px;gap:6px 10px}
-#projects .work-card .btn{font-size:13px;min-height:40px;padding-inline:12px}
-.work-details{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
-.work-details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:30px}
-.work-details ul{margin-top:8px}
-.work-art{position:relative;min-height:180px;display:grid;place-items:center;overflow:hidden;padding:24px;background:#11182b;color:#e5e7ff;isolation:isolate}
-.work-art:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:24px 24px}
-.art-colle{min-height:320px;background:radial-gradient(ellipse at 70% 20%,#4853a3,#121b38 72%)}
-.mock-window{width:min(100%,440px);border:1px solid #ffffff36;border-radius:14px;background:#f7f8ff;color:#222a48;box-shadow:0 24px 65px #0006;transform:rotate(-3deg);overflow:hidden;transition:transform .35s}
-.work-card:hover .mock-window{transform:rotate(0)}
-.mock-bar{display:flex;align-items:center;gap:5px;padding:12px;background:#222b46;color:#d9def7;font:10px var(--mono)}
-.mock-bar i{width:7px;height:7px;border-radius:50%;background:#a5b4fc;opacity:.7}.mock-bar span{margin-left:auto}
-.mock-body{display:flex;min-height:200px}.mock-side{width:22%;background:#e2e7fa;padding:14px;display:flex;flex-direction:column;gap:16px}.mock-side b{color:#4548c5;font-size:18px}.mock-side i{height:5px;background:#aab6d6;border-radius:5px}.mock-main{padding:20px;flex:1;min-width:0}.mock-main small{display:block;color:#545e91;font:10px var(--mono)}.mock-main strong{display:block;font:600 clamp(14px,2vw,24px) var(--display);margin:7px 0 14px}.mock-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mock-tiles span{display:grid;place-items:center;background:#e6e9ff;border-radius:9px;min-height:44px;color:#4548c5;font-size:25px}.mock-line{height:8px;background:#d6dced;border-radius:8px;margin-top:12px}.mock-line.short{width:65%}
-.art-ecg{background:#101d31;gap:5px}.art-ecg svg{width:100%;max-width:320px;height:auto}.art-label{font:9px var(--mono);letter-spacing:.08em;color:#a5b4fc}
-.art-ada{background:#20203b}.terminal-art{width:100%;max-width:250px;border:1px solid #ffffff28;background:#131629;border-radius:12px;overflow:hidden}.terminal-art pre{font:12px/1.6 var(--mono);padding:10px 14px;margin:0;color:#e2e8f0;white-space:pre-wrap}.terminal-art pre span{color:#a5b4fc}.terminal-art pre em{color:#9eafbf}
-.art-snake{background:#243e38}.game-art{width:145px;background:#354d48;border:1px solid #ffffff30;border-radius:14px;padding:12px;box-shadow:0 12px 25px #0004}.game-title{font:8px var(--mono);text-align:center;color:#e4eedb}.game-art svg{display:block;width:100%;background:#b9d1a2;border-radius:5px;margin:8px 0}.game-controls{display:flex;justify-content:space-between;font-size:17px;color:#cfdfc8}
-@media(max-width:950px){#projects .projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){#projects .work-0{display:flex}.art-colle{min-height:245px}.work-0 .work-copy{padding:24px}}
-@media(max-width:560px){#projects .projects{grid-template-columns:minmax(0,1fr)}.work-copy{padding:22px}.work-art{min-height:170px}.art-colle{min-height:235px;padding:18px}}
-@media(prefers-reduced-motion:reduce){.work-card:hover .mock-window{transform:rotate(-3deg)}}
-
-.art-pacman{background:radial-gradient(ellipse at center,#25295c,#10172d 75%)}
-</style>
+<title>Ibrahim Ben Yakhlef · Élève-ingénieur, ENSEEIHT</title>
+<meta name="description" content="Portfolio d'Ibrahim Ben Yakhlef, élève-ingénieur en Sciences du Numérique à l'ENSEEIHT (N7), Toulouse. Algorithmes, mathématiques, histoires.">
+<link rel="canonical" href="https://ibrahimben10.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070A16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ibrahimben10.github.io/">
+<meta property="og:title" content="Ibrahim Ben Yakhlef · Élève-ingénieur, ENSEEIHT">
+<meta property="og:description" content="Je pense en algorithmes, je vois de la beauté dans les équations, et je découvre des mondes à travers les histoires.">
+<meta property="og:image" content="https://ibrahimben10.github.io/assets/photo.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<script>
+/* theme and language before first paint: no flash */
+(function(){var r=document.documentElement,t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';r.setAttribute('data-theme',t);
+r.lang=l||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en');})();
+</script>
+<link rel="preload" href="assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/universe.css">
 </head>
 <body>
-
+<a class="skip" href="#main"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span></a>
+<div class="letterbox t" aria-hidden="true"></div><div class="letterbox b" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<button type="button" class="btn cinema-exit" data-cmd="cinema"><span data-l="fr">Quitter le mode cinéma</span><span data-l="en">Leave cinematic mode</span></button>
 
 <header class="bar">
-  <div class="inner">
-    <a class="brand" href="#welcome">Ibrahim<span>.</span></a>
+  <div class="wrap">
+    <a class="brand" href="#top">Ibrahim <em>Ben Yakhlef</em></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#engineering"><span data-l="fr">Ingénierie</span><span data-l="en">Engineering</span></a>
-      <a href="#projects"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
-      <a href="#career"><span data-l="fr">Parcours</span><span data-l="en">Career</span></a>
-      <a href="#mobility"><span data-l="fr">Mobilité</span><span data-l="en">Mobility</span></a>
-      <a href="#engagement"><span data-l="fr">Engagement</span><span data-l="en">Engagement</span></a>
+      <a href="#worlds"><span data-l="fr">Univers</span><span data-l="en">Universe</span></a>
+      <a href="#lab"><span data-l="fr">Laboratoire</span><span data-l="en">Laboratory</span></a>
+      <a href="#arcade">Arcade</a>
+      <a href="#journey"><span data-l="fr">Parcours</span><span data-l="en">Journey</span></a>
       <a href="#contact">Contact</a>
     </nav>
-    <button type="button" class="theme" id="theme-toggle" aria-label="Mode sombre / Dark mode" title="Mode clair / sombre · Light / dark mode">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-    </button>
-    <div class="lang" role="group" aria-label="Langue / Language">
-      <button type="button" id="lang-fr" data-set="fr" aria-pressed="false">FR</button>
-      <button type="button" id="lang-en" data-set="en" aria-pressed="false">EN</button>
+    <div class="tools">
+      <button type="button" class="icon-btn palette-btn" data-cmd="palette" aria-label="Palette de commandes / Command palette" title="Palette de commandes · Command palette"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><kbd class="kbd-k">Ctrl K</kbd></button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Changer de thème / Toggle theme" title="Nuit / jour · Night / day"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
     </div>
   </div>
 </header>
 
-<main>
-<section class="hero" id="welcome">
-  <div class="inner">
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <svg class="fallback" viewBox="0 0 200 200" aria-hidden="true"><path d="M65.0 146.9L135.0 161.1 M65.0 146.9L123.9 106.2 M65.0 146.9L76.1 160.5 M65.0 146.9L28.6 105.3 M65.0 146.9L58.2 71.7 M135.0 161.1L123.9 106.2 M135.0 161.1L76.1 160.5 M135.0 161.1L141.8 128.3 M135.0 161.1L171.4 94.7 M65.0 38.9L135.0 53.1 M65.0 38.9L123.9 39.5 M65.0 38.9L76.1 93.8 M65.0 38.9L28.6 105.3 M65.0 38.9L58.2 71.7 M135.0 53.1L123.9 39.5 M135.0 53.1L76.1 93.8 M135.0 53.1L141.8 128.3 M135.0 53.1L171.4 94.7 M123.9 39.5L123.9 106.2 M123.9 39.5L171.4 94.7 M123.9 39.5L58.2 71.7 M123.9 106.2L171.4 94.7 M123.9 106.2L58.2 71.7 M76.1 93.8L76.1 160.5 M76.1 93.8L141.8 128.3 M76.1 93.8L28.6 105.3 M76.1 160.5L141.8 128.3 M76.1 160.5L28.6 105.3 M141.8 128.3L171.4 94.7 M28.6 105.3L58.2 71.7"/></svg>
+  <div class="wrap hero-grid">
     <div>
-      <p class="kicker"><span data-l="fr">Élève-ingénieur · Sciences du Numérique</span><span data-l="en">Engineering student · Sciences du Numérique</span></p>
-      <h1>Ibrahim <span class="l2">Ben Yakhlef</span></h1>
-      <p class="tagline">
+      <h1>Ibrahim <span class="last">Ben Yakhlef</span></h1>
+      <p class="statement">
+        <span data-l="fr">Je pense en <em>algorithmes</em>, je vois de la beauté dans les <em>équations</em>, et je découvre des mondes à travers les <em>histoires</em>.</span>
+        <span data-l="en">I think in <em>algorithms</em>, see beauty in <em>equations</em>, and discover worlds through <em>stories</em>.</span>
+      </p>
+      <p class="lede">
         <span data-l="fr">Élève-ingénieur en Sciences du Numérique à l’ENSEEIHT. Je viens des classes préparatoires et je me dirige vers le génie logiciel, avec un goût pour les algorithmes et le traitement du signal.</span>
         <span data-l="en">Engineering student in Sciences du Numérique (Digital Sciences) at ENSEEIHT. I come from the French-style preparatory classes (CPGE) and I am heading toward software engineering, with a taste for algorithms and signal processing.</span>
       </p>
-      <div class="where">
-        <span>ENSEEIHT (N7) · Toulouse INP</span>
-        <span>Toulouse, France</span>
-      </div>
-      <div class="cta">
-        <a class="btn solid" href="#projects"><span data-l="fr">Voir mes projets</span><span data-l="en">See my projects</span></a>
+      <div class="where"><span>ENSEEIHT (N7) · Toulouse INP</span><span>Toulouse, France</span></div>
+      <div class="row">
+        <a class="btn solid" href="#worlds"><span data-l="fr">Entrer dans l’univers</span><span data-l="en">Enter the universe</span> <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn" data-l="fr" href="assets/cv-ibrahim-ben-yakhlef-fr.pdf" download>Télécharger mon CV</a>
         <a class="btn" data-l="en" href="assets/resume-ibrahim-ben-yakhlef-en.pdf" download>Download my résumé</a>
         <a class="btn" href="https://www.linkedin.com/in/ibrahim-ben-yakhlef-358708281" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn js-github" href="#" target="_blank" rel="noopener" hidden>GitHub</a>
+        <a class="btn" href="https://github.com/ibrahimben10" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <figure class="portrait">
-      <img src="assets/photo.jpg" alt="Portrait d’Ibrahim Ben Yakhlef">
+      <div class="frame" id="portrait-frame">
+        <img src="assets/photo.jpg" alt="Portrait d’Ibrahim Ben Yakhlef" width="760" height="950" fetchpriority="high">
+        <figcaption>N7 · 2026</figcaption>
+      </div>
     </figure>
   </div>
-  <div class="ecg" aria-hidden="true">
-    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
-      <path class="sweep" d="M0 60 H70 l8 -6 l8 6 H112 l5 6 l9 -56 l9 66 l6 -16 H190 q14 -14 28 0 H300 l8 -6 l8 6 H342 l5 6 l9 -56 l9 66 l6 -16 H420 q14 -14 28 0 H530 l8 -6 l8 6 H572 l5 6 l9 -56 l9 66 l6 -16 H650 q14 -14 28 0 H760 l8 -6 l8 6 H802 l5 6 l9 -56 l9 66 l6 -16 H880 q14 -14 28 0 H990 l8 -6 l8 6 H1032 l5 6 l9 -56 l9 66 l6 -16 H1110 q14 -14 28 0 H1200"/>
-    </svg>
-  </div>
+  <a class="scroll-cue" href="#worlds"><span data-l="fr">Défiler pour entrer</span><span data-l="en">Scroll to enter</span><i aria-hidden="true"></i></a>
 </section>
 
-
-
-<section class="band" id="engineering">
-  <div class="inner">
-    <div class="label"><span class="tag">01</span><h2><span data-l="fr">Ingénierie</span><span data-l="en">Engineering</span></h2></div>
-    <div class="content">
-      <div class="skills">
-        <div class="skillgroup">
-          <h3><span data-l="fr">Langages</span><span data-l="en">Languages</span></h3>
-          <ul class="chips"><li>Python</li><li>Ada</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-        </div>
-        <div class="skillgroup">
-          <h3>Web</h3>
-          <ul class="chips"><li>React (React.js)</li></ul>
-        </div>
-        <div class="skillgroup">
-          <h3><span data-l="fr">Informatique</span><span data-l="en">Computer science</span></h3>
-          <ul class="chips">
-            <li><span data-l="fr">Conception d’algorithmes</span><span data-l="en">Algorithm design</span></li>
-            <li><span data-l="fr">Programmation structurée</span><span data-l="en">Structured programming</span></li>
-            <li><span data-l="fr">Résolution de problèmes</span><span data-l="en">Problem solving</span></li>
-          </ul>
-        </div>
-        <div class="skillgroup">
-          <h3><span data-l="fr">Signal &amp; ingénierie</span><span data-l="en">Signal &amp; engineering</span></h3>
-          <ul class="chips">
-            <li><span data-l="fr">Traitement du signal</span><span data-l="en">Signal processing</span></li>
-            <li><span data-l="fr">Analyse ECG</span><span data-l="en">ECG analysis</span></li>
-            <li>Arduino</li>
-            <li><span data-l="fr">Modélisation mathématique</span><span data-l="en">Mathematical modeling</span></li>
-          </ul>
-        </div>
-        <div class="skillgroup">
-          <h3><span data-l="fr">Savoir-être</span><span data-l="en">Soft skills</span></h3>
-          <ul class="chips">
-            <li><span data-l="fr">Esprit d’analyse</span><span data-l="en">Analytical thinking</span></li>
-            <li><span data-l="fr">Rigueur</span><span data-l="en">Rigor</span></li>
-            <li><span data-l="fr">Adaptabilité</span><span data-l="en">Adaptability</span></li>
-            <li><span data-l="fr">Curiosité</span><span data-l="en">Curiosity</span></li>
-          </ul>
-        </div>
-      </div>
-
-      
+<!-- ================= FOUR WORLDS ================= -->
+<section class="chapter" id="worlds">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Quatre mondes, <em>une seule</em> curiosité</span><span data-l="en">Four worlds, <em>one</em> curiosity</span></h2>
+      <p><span data-l="fr">Le code pour construire, les mathématiques pour comprendre, les livres et les séries pour imaginer. Chaque monde éclaire les autres.</span><span data-l="en">Code to build, mathematics to understand, books and series to imagine. Each world sheds light on the others.</span></p>
+    </div>
+    <div class="worlds">
+      <a class="world reveal tilt" href="#builder">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 220 150"><g class="s3"><path d="M110 20l50 26-50 26-50-26z"/><path d="M60 46v34l50 26V72M160 46v34l-50 26"/></g><g class="s1"><path d="M110 58l34 18-34 18-34-18z"/><path d="M76 76v22l34 18V94M144 76v22l-34 18"/></g><circle class="f2" cx="110" cy="40" r="3"/></svg></div>
+        <h3><span data-l="fr">Le <em>Bâtisseur</em></span><span data-l="en">The <em>Builder</em></span></h3>
+        <p><span data-l="fr">Algorithmes, structures de données, logiciel.</span><span data-l="en">Algorithms, data structures, software.</span></p>
+        <span class="go"><span data-l="fr">Informatique →</span><span data-l="en">Computer science →</span></span>
+      </a>
+      <a class="world reveal tilt" href="#thinker">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 220 150"><path class="s3" d="M10 75h200M60 10v130"/><circle class="s3" cx="60" cy="75" r="40"/><path class="s1" d="M10 75c12-46 26-46 38 0s26 46 38 0 26-46 38 0 26 46 38 0 26-46 38 0"/><path class="s2" d="M60 75l28-28"/><circle class="f2" cx="88" cy="47" r="3"/></svg></div>
+        <h3><span data-l="fr">Le <em>Penseur</em></span><span data-l="en">The <em>Thinker</em></span></h3>
+        <p><span data-l="fr">Fonctions, géométrie, signaux et séries de Fourier.</span><span data-l="en">Functions, geometry, signals and Fourier series.</span></p>
+        <span class="go"><span data-l="fr">Mathématiques →</span><span data-l="en">Mathematics →</span></span>
+      </a>
+      <a class="world reveal tilt" href="#reader">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 220 150"><path class="s3" d="M110 40c-26-14-56-14-80-6v86c24-8 54-8 80 6 26-14 56-14 80-6V34c-24-8-54-8-80 6z"/><path class="s3" d="M110 40v86"/><path class="s2" d="M44 56c20-5 38-4 54 3M44 72c20-5 38-4 54 3M44 88c20-5 38-4 54 3"/><path class="s1" d="M122 59c16-7 34-8 54-3M122 75c16-7 34-8 54-3"/></svg></div>
+        <h3><span data-l="fr">L’Esprit <em>curieux</em></span><span data-l="en">The Curious <em>Mind</em></span></h3>
+        <p><span data-l="fr">Les livres, pour aller plus loin que le programme.</span><span data-l="en">Books, to go further than the syllabus.</span></p>
+        <span class="go"><span data-l="fr">Bibliothèque →</span><span data-l="en">Library →</span></span>
+      </a>
+      <a class="world reveal tilt" href="#stories">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 220 150"><rect class="s3" x="22" y="30" width="56" height="84" rx="6"/><rect class="s1" x="82" y="22" width="56" height="100" rx="6"/><rect class="s3" x="142" y="30" width="56" height="84" rx="6"/><path class="s2" d="M96 92l14-24 10 14 8-8 8 18z"/><circle class="f2" cx="124" cy="46" r="5"/></svg></div>
+        <h3><span data-l="fr">Le <em>Conteur</em></span><span data-l="en">The <em>Storyteller</em></span></h3>
+        <p><span data-l="fr">Les séries : mystère, stratégie, suspense.</span><span data-l="en">Series: mystery, strategy, suspense.</span></p>
+        <span class="go"><span data-l="fr">Séries →</span><span data-l="en">Series →</span></span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="band" id="projects">
-  <div class="inner">
-    <div class="label"><span class="tag">02</span><h2><span data-l="fr">Projets</span><span data-l="en">Projects</span></h2></div>
-    <div class="content">
-      <div class="projects">
+<!-- ================= BUILDER ================= -->
+<section class="chapter" id="builder">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Le <em>Bâtisseur</em></span><span data-l="en">The <em>Builder</em></span></h2>
+      <p><span data-l="fr">Concevoir l’algorithme d’abord, écrire le code ensuite. Voici la boîte à outils, telle qu’un terminal la verrait.</span><span data-l="en">Design the algorithm first, write the code second. Here is the toolbox, the way a terminal would see it.</span></p>
+    </div>
+    <div class="builder">
+      <div class="term reveal" role="region" aria-label="Compétences / Skills">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ibrahim@n7 : ~/skills</span></div>
+<pre><span class="p">$</span> tree ~/skills
+<span class="k">.</span>
+├── <span class="v"><span data-l="fr">langages/</span><span data-l="en">languages/</span></span>
+│   ├── Python   ├── Ada   ├── JavaScript
+│   └── HTML     └── CSS
+├── <span class="v">web/</span>
+│   └── React (React.js)
+├── <span class="v"><span data-l="fr">informatique/</span><span data-l="en">computer-science/</span></span>
+│   ├── <span data-l="fr">conception-d-algorithmes</span><span data-l="en">algorithm-design</span>
+│   ├── <span data-l="fr">programmation-structurée</span><span data-l="en">structured-programming</span>
+│   └── <span data-l="fr">résolution-de-problèmes</span><span data-l="en">problem-solving</span>
+├── <span class="v"><span data-l="fr">signal-et-ingénierie/</span><span data-l="en">signal-and-engineering/</span></span>
+│   ├── <span data-l="fr">traitement-du-signal</span><span data-l="en">signal-processing</span>   ├── <span data-l="fr">analyse-ECG</span><span data-l="en">ECG-analysis</span>
+│   └── Arduino   └── <span data-l="fr">modélisation-mathématique</span><span data-l="en">mathematical-modeling</span>
+└── <span class="v"><span data-l="fr">savoir-être/</span><span data-l="en">soft-skills/</span></span>
+    ├── <span data-l="fr">esprit-d-analyse</span><span data-l="en">analytical-thinking</span>   ├── <span data-l="fr">rigueur</span><span data-l="en">rigor</span>
+    └── <span data-l="fr">adaptabilité</span><span data-l="en">adaptability</span>   └── <span data-l="fr">curiosité</span><span data-l="en">curiosity</span>
 
-        <article class="project work-card work-0"><div class="work-art art-colle" aria-hidden="true"><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i><span>COLLE EXPRESS</span></div><div class="mock-body"><div class="mock-side"><b>CE.</b><i></i><i></i><i></i></div><div class="mock-main"><small>CPGE / MP</small><strong>Maths &amp; Physique</strong><div class="mock-tiles"><span>∫</span><span>∇</span><span>λ</span></div><div class="mock-line"></div><div class="mock-line short"></div></div></div></div></div><div class="work-copy">
-          <div class="top"><span class="status"><span data-l="fr">Projet phare · 2026</span><span data-l="en">Featured project · 2026</span></span><span>EdTech · Web app</span></div>
+<span class="c"><span data-l="fr"># 5 dossiers. Astuce : la touche ` ouvre un vrai terminal.</span><span data-l="en"># 5 directories. Tip: the ` key opens a real terminal.</span></span>
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+      </div>
+      <div class="netbox reveal">
+        <svg viewBox="0 0 360 280" id="net" role="img" aria-label="Graphe des outils / Graph of tools">
+          <g id="net-edges"></g><g id="net-nodes"></g>
+        </svg>
+        <p><span data-l="fr">Un graphe des outils et de la façon dont ils se relient. Survole un nœud pour voir ses voisins.</span><span data-l="en">A graph of the tools and how they connect. Hover a node to see its neighbours.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THINKER ================= -->
+<section class="chapter" id="thinker">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Le <em>Penseur</em></span><span data-l="en">The <em>Thinker</em></span></h2>
+      <p><span data-l="fr">Toute courbe périodique est une somme de cercles qui tournent. Ajoute des cercles, et la forme apparaît, même un battement de cœur.</span><span data-l="en">Every periodic curve is a sum of spinning circles. Add circles and the shape appears, even a heartbeat.</span></p>
+    </div>
+    <div class="lab-math reveal">
+      <canvas id="fourier" width="960" height="600" role="img" aria-label="Série de Fourier animée / Animated Fourier series"></canvas>
+      <div class="lab-side">
+        <h3><span data-l="fr">Séries de Fourier</span><span data-l="en">Fourier series</span></h3>
+        <p class="formula">f(t) ≈ Σ<sub>k=1</sub><sup>N</sup> c<sub>k</sub> e<sup>i(kωt + φ<sub>k</sub>)</sup></p>
+        <p><span data-l="fr">Chaque cercle est un terme c<sub>k</sub>. Sa vitesse est un multiple de la fréquence de base, son rayon est l’amplitude du terme.</span><span data-l="en">Each circle is one term c<sub>k</sub>. Its speed is a multiple of the base frequency, its radius the term’s amplitude.</span></p>
+        <div class="seg" role="group" aria-label="Forme / Shape">
+          <button type="button" data-wave="ecg" aria-pressed="false"><span data-l="fr">Battement</span><span data-l="en">Heartbeat</span></button>
+          <button type="button" data-wave="square" aria-pressed="true"><span data-l="fr">Créneau</span><span data-l="en">Square</span></button>
+          <button type="button" data-wave="saw" aria-pressed="false"><span data-l="fr">Dents de scie</span><span data-l="en">Sawtooth</span></button>
+        </div>
+        <div class="ctl">
+          <label for="nterms"><span><span data-l="fr">Nombre de cercles</span><span data-l="en">Number of circles</span></span><output id="nterms-out" for="nterms">12</output></label>
+          <input id="nterms" type="range" min="1" max="60" value="12">
+        </div>
+        <p class="small"><span data-l="fr">Le battement vient de mon TIPE sur l’ECG. Avec peu de cercles, le pic R s’arrondit : les hautes fréquences manquent. Sur le créneau, le dépassement qui persiste aux sauts, c’est le phénomène de Gibbs.</span><span data-l="en">The heartbeat comes from my ECG research project. With few circles the R peak rounds off: the high frequencies are missing. On the square wave, the overshoot that persists at each jump is Gibbs’ phenomenon.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURIOUS MIND ================= -->
+<section class="chapter" id="reader">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">L’Esprit <em>curieux</em></span><span data-l="en">The Curious <em>Mind</em></span></h2>
+      <p><span data-l="fr">Une bibliothèque se construit comme un projet : un rayon à la fois. Les dos portent les sujets qui m’attirent.</span><span data-l="en">A library is built like a project: one shelf at a time. The spines carry the subjects that draw me in.</span></p>
+    </div>
+    <div class="shelf-scene reveal" aria-label="Étagère / Shelf">
+      <div class="shelf">
+        <div class="book" tabindex="0" style="--h:290px;--c:#24305F"><div class="spine"><b><span data-l="fr">Algorithmes</span><span data-l="en">Algorithms</span></b></div></div>
+        <div class="book" tabindex="0" style="--h:252px;--c:#5A2E3A;--w:46px"><div class="spine"><b><span data-l="fr">Histoires</span><span data-l="en">Stories</span></b></div></div>
+        <div class="book" tabindex="0" style="--h:310px;--c:#1E4A52;--w:60px"><div class="spine"><b><span data-l="fr">Mathématiques</span><span data-l="en">Mathematics</span></b></div></div>
+        <div class="book" tabindex="0" style="--h:268px;--c:#3E3A72"><div class="spine"><b>Signal</b></div></div>
+        <div class="book" tabindex="0" style="--h:296px;--c:#6B4A1E;--w:52px"><div class="spine"><b><span data-l="fr">Informatique</span><span data-l="en">Computing</span></b></div></div>
+        <div class="book lean" tabindex="0" style="--h:244px;--c:#2C2C3E;--w:44px"><div class="spine"><b>…</b></div></div>
+      </div>
+      <p class="shelf-note"><span data-l="fr">Une étagère encore en train de se remplir.</span><span data-l="en">A shelf still filling up.</span><small><span data-l="fr">Les titres viendront.</span><span data-l="en">Titles to come.</span></small></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORYTELLER ================= -->
+<section class="chapter" id="stories">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Le <em>Conteur</em></span><span data-l="en">The <em>Storyteller</em></span></h2>
+      <p><span data-l="fr">Cinq séries, cinq façons de raconter. Ces compositions sont originales : des atmosphères, pas des affiches.</span><span data-l="en">Five series, five ways of telling a story. These compositions are original: atmospheres, not posters.</span></p>
+    </div>
+    <div class="reel">
+      <article class="panel reveal tilt">
+        <svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2A44"/><stop offset=".55" stop-color="#0B1222"/><stop offset="1" stop-color="#3A1508"/></linearGradient></defs><rect width="200" height="300" fill="url(#g1)"/><g fill="none" stroke="#5E7BA6" stroke-width=".8" opacity=".55"><path d="M20 150l30-17 30 17v34l-30 17-30-17zM80 150l30-17 30 17v34l-30 17-30-17zM140 150l30-17 30 17v34l-30 17-30-17zM50 99l30-17 30 17v34M110 99l30-17 30 17v34M50 201v34l30 17 30-17v-34M110 201v34l30 17 30-17"/></g><path d="M50 170 L110 116 L170 168" fill="none" stroke="#E9B872" stroke-width="1.4" stroke-dasharray="3 4"/><circle cx="50" cy="170" r="5" fill="#BFD3F2"/><circle cx="170" cy="168" r="5" fill="#E86A3A"/><circle cx="110" cy="116" r="6" fill="none" stroke="#E9B872" stroke-width="1.4"/></svg>
+        <div class="cap"><span class="theme"><span data-l="fr">Stratégie</span><span data-l="en">Strategy</span></span><h3>Game of Thrones</h3><p><span data-l="fr">Des maisons rivales, et un trône que tout le monde calcule.</span><span data-l="en">Rival houses, and a throne everyone is calculating for.</span></p></div>
+      </article>
+      <article class="panel reveal tilt">
+        <svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#07080F"/><circle cx="150" cy="58" r="16" fill="#D9D2BE" opacity=".85"/><g fill="#C9CFE0"><circle cx="30" cy="40" r=".9"/><circle cx="70" cy="22" r=".7"/><circle cx="100" cy="64" r=".8"/><circle cx="180" cy="110" r=".7"/><circle cx="18" cy="96" r=".6"/></g><path d="M0 170h200" stroke="#1A1D2C"/><path d="M100 170L-40 300h280z" fill="#0E1018"/><path d="M100 172v128" stroke="#C9A25A" stroke-width="1.6" stroke-dasharray="8 10"/><path d="M0 170c40-14 60-6 100 0s70-16 100 0v6H0z" fill="#050609"/><g fill="#F4E2B0"><ellipse cx="92" cy="196" rx="4" ry="2"/><ellipse cx="108" cy="196" rx="4" ry="2"/></g><path d="M88 197L40 300h120l-48-103" fill="#F4E2B0" opacity=".06"/></svg>
+        <div class="cap"><span class="theme"><span data-l="fr">Mystère</span><span data-l="en">Mystery</span></span><h3>Supernatural</h3><p><span data-l="fr">Deux frères, la route de nuit, et ce qui se cache au bord.</span><span data-l="en">Two brothers, the road at night, and what hides at its edge.</span></p></div>
+      </article>
+      <article class="panel reveal tilt">
+        <svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16324A"/><stop offset=".5" stop-color="#C98A52"/><stop offset=".56" stop-color="#0C2234"/><stop offset="1" stop-color="#06121D"/></linearGradient></defs><rect width="200" height="300" fill="url(#g3)"/><path d="M30 168c18-26 34-34 46-30 8-14 22-16 30-6 14-8 30 0 40 12 10 2 18 10 24 24z" fill="#071019"/><g stroke="#3D6E8A" stroke-width=".7" opacity=".6"><path d="M10 190h180M30 210h140M50 232h100M70 256h60"/></g><g transform="translate(100 96)"><circle r="26" fill="none" stroke="#F1E6CF" stroke-width=".8" opacity=".7"/><path d="M0-22L5 0 0 22-5 0z" fill="#F1E6CF" opacity=".85" transform="rotate(37)"/><circle r="2" fill="#16324A"/></g></svg>
+        <div class="cap"><span class="theme">Suspense</span><h3>Lost</h3><p><span data-l="fr">Une île, des survivants, et une boussole qui ne sait plus où est le nord.</span><span data-l="en">An island, survivors, and a compass that no longer knows where north is.</span></p></div>
+      </article>
+      <article class="panel reveal tilt">
+        <svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#060A10"/><g stroke="#16243A" stroke-width="1"><path d="M0 60h200M0 120h200M0 180h200M0 240h200M40 0v300M100 0v300M160 0v300"/></g><g stroke="#4C8FB0" stroke-width=".8" opacity=".7"><path d="M40 60L100 120 160 60M100 120L40 180 100 240 160 180 100 120M160 180L160 240"/></g><g fill="#0B1522" stroke="#7CD4E8" stroke-width="1"><circle cx="40" cy="60" r="4"/><circle cx="160" cy="60" r="4"/><circle cx="40" cy="180" r="4"/><circle cx="160" cy="180" r="4"/><circle cx="100" cy="240" r="4"/><circle cx="160" cy="240" r="4"/></g><circle cx="100" cy="120" r="6" fill="#E9B872"/><circle cx="100" cy="120" r="16" fill="none" stroke="#E9B872" stroke-width=".8" opacity=".6"/><circle cx="100" cy="120" r="28" fill="none" stroke="#E9B872" stroke-width=".6" opacity=".3"/></svg>
+        <div class="cap"><span class="theme"><span data-l="fr">Intelligence</span><span data-l="en">Intelligence</span></span><h3>Person of Interest</h3><p><span data-l="fr">Une machine qui prédit, et des humains qui décident quoi en faire.</span><span data-l="en">A machine that predicts, and humans who decide what to do with it.</span></p></div>
+      </article>
+      <article class="panel reveal tilt">
+        <svg viewBox="0 0 200 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#0C0A0E"/><g fill="none" stroke="#5C5068" stroke-width=".9" opacity=".8"><path d="M100 70c34 0 60 28 60 66s-22 88-60 98"/><path d="M100 84c26 0 46 22 46 52s-18 74-46 84"/><path d="M100 98c18 0 32 16 32 38s-12 58-32 66"/><path d="M100 112c10 0 18 10 18 24s-6 40-18 48"/><path d="M100 70c-34 0-60 28-60 66 0 24 8 52 22 72"/><path d="M100 84c-26 0-46 22-46 52 0 20 6 42 16 58"/><path d="M100 98c-18 0-32 16-32 38 0 14 4 30 10 42"/></g><path d="M100 112c10 0 18 10 18 24s-6 40-18 48" fill="none" stroke="#E9B872" stroke-width="1.6"/><circle cx="118" cy="136" r="3" fill="#E9B872"/></svg>
+        <div class="cap"><span class="theme">Observation</span><h3>The Mentalist</h3><p><span data-l="fr">Lire les détails que les autres ne regardent pas.</span><span data-l="en">Reading the details others don’t look at.</span></p></div>
+      </article>
+    </div>
+    <p class="reel-note"><span data-l="fr">Les noms des séries appartiennent à leurs ayants droit.</span><span data-l="en">Series titles belong to their respective owners.</span></p>
+  </div>
+</section>
+
+<!-- ================= LABORATORY ================= -->
+<section class="chapter" id="lab">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Le <em>Laboratoire</em></span><span data-l="en">The <em>Laboratory</em></span></h2>
+      <p><span data-l="fr">Ce que j’ai construit, mesuré et programmé. Chaque projet a sa paillasse.</span><span data-l="en">What I have built, measured and programmed. Each project has its own bench.</span></p>
+    </div>
+    <div class="lab-grid">
+
+      <article class="exp reveal" id="colle-express">
+        <div class="stage" aria-hidden="true">
+          <div class="laptop">
+            <div class="screen"><div class="ce"><div class="ce-top"><span style="font:13px var(--display)">Colle <i>Express</i></span><span>CPGE · MP</span></div><div class="ce-body"><h4>Maths &amp; Physique</h4><p>Indices gradués · correction guidée</p><div class="ce-tiles"><span>∫</span><span>∇</span><span>λ</span></div></div></div></div>
+            <div class="base"></div>
+          </div>
+        </div>
+        <div>
+          <div class="meta"><b><span data-l="fr">Projet phare · 2026</span><span data-l="en">Featured project · 2026</span></b><span>EdTech · Web app</span></div>
           <h3>COLLE EXPRESS</h3>
           <p class="q"><span data-l="fr">Une plateforme pour rendre la préparation aux oraux scientifiques plus accessible et collaborative.</span><span data-l="en">Making scientific oral exam preparation more accessible and collaborative.</span></p>
-          <p><span data-l="fr">J’ai développé une application web dédiée aux étudiants de CPGE MP pour s’entraîner en mathématiques et en physique-chimie, avec des exercices progressifs, des indices et des corrigés détaillés.</span><span data-l="en">I developed a web application for MP preparatory students to practice mathematics and physics-chemistry with progressive exercises, hints and detailed solutions.</span></p>
+          <p class="body"><span data-l="fr">J’ai développé une application web dédiée aux étudiants de CPGE MP pour s’entraîner en mathématiques et en physique-chimie, avec des exercices progressifs, des indices et des corrigés détaillés.</span><span data-l="en">I developed a web application for MP preparatory students to practice mathematics and physics-chemistry with progressive exercises, hints and detailed solutions.</span></p>
           <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Supabase</li><li>Cloudflare</li></ul>
-          <div class="links"><a class="btn solid" href="https://colle-express.ibrahimben930.workers.dev/#colle" target="_blank" rel="noopener"><span data-l="fr">Découvrir la plateforme ↗</span><span data-l="en">Explore the platform ↗</span></a></div>
-        <details class="work-details"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
+          <div class="row"><a class="btn solid" href="https://colle-express.ibrahimben930.workers.dev/#colle" target="_blank" rel="noopener"><span data-l="fr">Découvrir la plateforme</span><span data-l="en">Explore the platform</span> <span class="arr" aria-hidden="true">↗</span></a></div>
+          <details class="more"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
             <li><span data-l="fr">Exercices classés par chapitre et niveau de concours : CCINP, Mines-Centrale, X-ENS.</span><span data-l="en">Exercises organized by topic and competitive exam level: CCINP, Mines-Centrale, X-ENS.</span></li>
             <li><span data-l="fr">Comptes utilisateurs, suivi de progression et groupes de travail.</span><span data-l="en">User accounts, progress tracking and study groups.</span></li>
             <li><span data-l="fr">Soumission de réponses, évaluation par les pairs et échanges autour des exercices.</span><span data-l="en">Answer submission, peer assessment and exercise discussions.</span></li>
-          </ul>
-          </details></div></article>
+          </ul></details>
+        </div>
+      </article>
 
-
-        <article class="project work-card work-1"><div class="work-art art-ecg" aria-hidden="true"><div class="art-label">ECG / SIGNAL PROCESSING</div><svg viewBox="0 0 360 130" fill="none"><path d="M0 85H45l8 -8 8 8h20l5 8 12 -65 10 80 7 -23h28q12 -14 24 0h40l8 -8 8 8h20l5 8 12 -65 10 80 7 -23h28q12 -14 24 0h36" stroke="#67e8f9" stroke-width="2.5" stroke-linejoin="round"/><path d="M98 18V116M248 18V116M98 18H248" stroke="#818cf8" stroke-dasharray="4 4"/><text x="159" y="13" fill="#c7d2fe" font-size="12">RR</text></svg><div class="art-label">AD8232 · PYTHON · HRV</div></div><div class="work-copy">
-          <div class="top"><span class="status"><span data-l="fr">TIPE · CPGE</span><span data-l="en">Research project · CPGE</span></span><span>Lycée Omar Ibn Abdelaziz, Oujda</span></div>
+      <article class="exp flip reveal" id="ecg">
+        <div class="stage">
+          <div class="scope" aria-hidden="true">
+            <canvas id="ecg-canvas" width="1080" height="450"></canvas>
+            <div class="readout"><span>AD8232 · Arduino · Python</span><span>RR <b id="rr">—</b></span><span>BPM <b id="bpm">—</b></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="meta"><b><span data-l="fr">TIPE · CPGE</span><span data-l="en">Research project · CPGE</span></b><span>Lycée Omar Ibn Abdelaziz, Oujda</span></div>
           <h3><span data-l="fr">Analyse des cycles cardiaques à partir des intervalles RR d’un signal ECG</span><span data-l="en">ECG Signal Processing and Heart Rate Variability Analysis from RR Intervals</span></h3>
           <p class="q"><span data-l="fr">Comment automatiser la surveillance du rythme cardiaque afin d’assurer une détection fiable des anomalies en temps réel ?</span><span data-l="en">How can heart rhythm monitoring be automated so that anomalies are detected reliably in real time?</span></p>
-          <p><span data-l="fr">J’ai étudié l’influence des conditions d’acquisition et de filtrage sur la détection des pics R, la stabilité des intervalles RR et les indicateurs de variabilité cardiaque.</span><span data-l="en">I studied how acquisition and filtering conditions affect R-peak detection, the stability of RR intervals and heart rate variability indicators.</span></p>
+          <p class="body"><span data-l="fr">J’ai étudié l’influence des conditions d’acquisition et de filtrage sur la détection des pics R, la stabilité des intervalles RR et les indicateurs de variabilité cardiaque.</span><span data-l="en">I studied how acquisition and filtering conditions affect R-peak detection, the stability of RR intervals and heart rate variability indicators.</span></p>
           <ul class="chips"><li>Python</li><li>Arduino</li><li>AD8232</li><li><span data-l="fr">Traitement du signal</span><span data-l="en">Signal processing</span></li></ul>
-          <p class="note"><span data-l="fr">Projet d’étude académique, pas un outil de diagnostic médical.</span><span data-l="en">Academic engineering study, not a medical diagnostic tool.</span></p>
-          <div class="links js-links" data-repo="tipe"></div>
-        <details class="work-details"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
+          <p class="note"><span data-l="fr">Projet d’étude académique, pas un outil de diagnostic médical. Le tracé ci-contre est une simulation.</span><span data-l="en">Academic engineering study, not a medical diagnostic tool. The trace shown is a simulation.</span></p>
+          <details class="more"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
             <li><span data-l="fr">Acquisition d’un signal ECG avec un capteur AD8232 et une carte Arduino.</span><span data-l="en">ECG acquisition with an AD8232 sensor and an Arduino board.</span></li>
             <li><span data-l="fr">Influence de la fréquence d’échantillonnage ; filtrage analogique et numérique.</span><span data-l="en">Influence of the sampling frequency; analog and digital filtering.</span></li>
             <li><span data-l="fr">Détection des pics R, extraction des intervalles RR, indicateurs SDNN, RMSSD et LF/HF.</span><span data-l="en">R-peak detection, RR interval extraction, SDNN, RMSSD and LF/HF indicators.</span></li>
             <li><span data-l="fr">Modélisation des erreurs de mesure ; traitement des données en Python.</span><span data-l="en">Modeling of measurement errors; data processing in Python.</span></li>
-          </ul>
-          </details></div></article>
+          </ul></details>
+        </div>
+      </article>
 
-        <article class="project work-card work-2"><div class="work-art art-ada" aria-hidden="true"><div class="terminal-art"><div class="mock-bar"><i></i><i></i><i></i><span>ADA / PIM</span></div><pre><span>procedure</span> Guess is
-<span>begin</span>
-  <em>-- Guess the number</em>
-  Put_Line ("?");
-<span>end</span> Guess;</pre></div></div><div class="work-copy">
-          <div class="top"><span class="status"><span data-l="fr">Projet PIM · 2026</span><span data-l="en">PIM course · 2026</span></span><span>ENSEEIHT, Toulouse</span></div>
+      <article class="exp reveal" id="ada">
+        <div class="stage">
+          <div class="term ada" aria-hidden="true">
+            <div class="term-bar"><i></i><i></i><i></i><span>ada / pim · guess.adb</span></div>
+            <pre id="ada-out"></pre>
+          </div>
+        </div>
+        <div>
+          <div class="meta"><b><span data-l="fr">Projet PIM · 2026</span><span data-l="en">PIM course · 2026</span></b><span>ENSEEIHT, Toulouse</span></div>
           <h3><span data-l="fr">Jeu du devin en Ada</span><span data-l="en">Guessing Game in Ada</span></h3>
-          <p><span data-l="fr">Un jeu de devinette développé en Ada, en appliquant la méthodologie de programmation du cours : concevoir l’algorithme d’abord, puis le programmer de façon structurée.</span><span data-l="en">A guessing game developed in Ada, applying the course’s programming methodology: design the algorithm first, then implement it in a structured way.</span></p>
+          <p class="body"><span data-l="fr">Un jeu de devinette développé en Ada, en appliquant la méthodologie de programmation du cours : concevoir l’algorithme d’abord, puis le programmer de façon structurée.</span><span data-l="en">A guessing game developed in Ada, applying the course’s programming methodology: design the algorithm first, then implement it in a structured way.</span></p>
           <ul class="chips"><li>Ada</li><li><span data-l="fr">Algorithmique</span><span data-l="en">Algorithms</span></li><li><span data-l="fr">Programmation structurée</span><span data-l="en">Structured programming</span></li></ul>
-          <div class="links js-links" data-repo="pim"></div>
-        <details class="work-details"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
+          <p class="note"><span data-l="fr">Partie illustrative : une recherche par dichotomie trouve toujours en 7 coups au plus, pour un nombre entre 1 et 100.</span><span data-l="en">Illustrative run: a binary search always finds a number between 1 and 100 in at most 7 guesses.</span></p>
+          <details class="more"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
             <li><span data-l="fr">Conception de l’algorithme avant la programmation.</span><span data-l="en">Algorithm designed before writing any code.</span></li>
             <li><span data-l="fr">Découpage en procédures et fonctions ; structures de contrôle.</span><span data-l="en">Decomposition into procedures and functions; control structures.</span></li>
-          </ul>
-          </details></div></article>
+          </ul></details>
+        </div>
+      </article>
 
-        <article class="project work-card work-3"><div class="work-art art-snake" aria-hidden="true"><div class="game-art"><div class="game-title">POCKET SNAKE</div><svg viewBox="0 0 160 95"><path d="M28 66H79V33H120" stroke="#284636" stroke-width="12" stroke-linejoin="round" fill="none"/><rect x="131" y="59" width="9" height="9" rx="2" fill="#284636"/><circle cx="119" cy="31" r="2" fill="#b9d1a2"/></svg><div class="game-controls">✚ <span>● ●</span></div></div></div><div class="work-copy">
-          <div class="top"><span class="status"><span data-l="fr">Projet personnel · 2026</span><span data-l="en">Personal project · 2026</span></span><span><span data-l="fr">Jeu web</span><span data-l="en">Web game</span></span></div>
-          <h3>Pocket Snake</h3>
-          <p><span data-l="fr">Le jeu Snake classique, recréé en HTML, CSS et JavaScript sans aucune bibliothèque, avec l’allure d’une console portable à écran LCD. Il se joue au clavier sur ordinateur et au doigt sur téléphone.</span><span data-l="en">The classic Snake game rebuilt in plain HTML, CSS and JavaScript with no libraries, styled like a handheld console with an LCD screen. It plays with the keyboard on a computer and by touch on a phone.</span></p>
-          <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Canvas</li></ul>
-          <div class="links"><a class="btn solid" href="https://ibrahimben10.github.io/pocket-snake/" target="_blank" rel="noopener"><span data-l="fr">Jouer</span><span data-l="en">Play</span></a></div>
-        <details class="work-details"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
-            <li><span data-l="fr">Boucle de jeu à pas fixe avec <code>requestAnimationFrame</code> et rendu sur Canvas.</span><span data-l="en">Fixed-step game loop with <code>requestAnimationFrame</code> and Canvas rendering.</span></li>
-            <li><span data-l="fr">File d’attente des directions pour éviter les demi-tours impossibles ; détection des collisions.</span><span data-l="en">Direction queue that prevents impossible U-turns; collision detection.</span></li>
-            <li><span data-l="fr">Niveaux de vitesse, bonus à durée limitée, mode « murs traversables », meilleur score sauvegardé.</span><span data-l="en">Speed levels, time-limited bonus food, wrap-around walls mode, saved high score.</span></li>
-            <li><span data-l="fr">Commandes clavier, glissements tactiles et croix directionnelle à l’écran.</span><span data-l="en">Keyboard controls, touch swipes and an on-screen d-pad.</span></li>
-          </ul>
-          </details></div></article>
-<article class="project work-card work-4"><div class="work-art art-pacman" aria-hidden="true"><svg viewBox="0 0 280 150" style="width:100%;max-width:300px"><rect x="4" y="4" width="272" height="142" rx="14" fill="#080d20" stroke="#526ce8" stroke-width="2"/><g stroke="#526ce8" stroke-width="5" fill="none" stroke-linecap="round"><path d="M22 22H93V55H55V96H22M258 22H190V55H230V96H258M22 128H107V97H173V128H258M123 22V57H157V22"/></g><g fill="#ffdda0"><circle cx="85" cy="76" r="3"/><circle cx="105" cy="76" r="3"/><circle cx="125" cy="76" r="3"/><circle cx="145" cy="76" r="3"/><circle cx="165" cy="76" r="3"/></g><path d="M56 76L72 65A20 20 0 1 0 72 87Z" fill="#ffe36b"/><path d="M190 78a17 17 0 0 1 34 0v19l-9-6-8 6-8-6-9 6Z" fill="#ff6385"/><g fill="white"><circle cx="201" cy="77" r="4"/><circle cx="213" cy="77" r="4"/></g><g fill="#18203a"><circle cx="199" cy="77" r="2"/><circle cx="211" cy="77" r="2"/></g></svg></div><div class="work-copy"><div class="top"><span class="status"><span data-l="fr">Projet personnel · 2026</span><span data-l="en">Personal project · 2026</span></span><span><span data-l="fr">Jeu web</span><span data-l="en">Web game</span></span></div><h3>Pocket Pac-Man</h3><p><span data-l="fr">Un jeu indépendant inspiré du classique arcade Pac-Man : explore un labyrinthe, collecte les pac-gommes et échappe aux fantômes. Réalisé en HTML, CSS et JavaScript, avec assistance IA.</span><span data-l="en">An independent game inspired by the Pac-Man arcade classic: explore a maze, collect pellets and escape ghosts. Built with HTML, CSS and JavaScript with AI assistance.</span></p><ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Canvas</li></ul><div class="links"><a class="btn solid" href="pocket-pacman/?v=2" target="_blank" rel="noopener"><span data-l="fr">Jouer</span><span data-l="en">Play</span></a></div><details class="work-details"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul><li><span data-l="fr">Labyrinthe sur grille, collisions et recherche de chemin en largeur pour les fantômes.</span><span data-l="en">Grid maze, collision detection and breadth-first pathfinding for ghosts.</span></li><li><span data-l="fr">Quatre comportements de fantômes, bonus de fruits, combos, trois vies, difficulté progressive et record local.</span><span data-l="en">Four ghost behaviors, bonus fruit, combos, three lives, progressive difficulty and local high score.</span></li><li><span data-l="fr">Animations fluides, effets sonores optionnels, clavier, commandes tactiles et interface bilingue.</span><span data-l="en">Smooth animations, optional sound effects, keyboard, touch controls and bilingual interface.</span></li></ul></details></div></article>
-
-      </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="career">
-  <div class="inner">
-    <div class="label"><span class="tag">03</span><h2><span data-l="fr">Parcours</span><span data-l="en">Career</span></h2></div>
-    <div class="content">
-      <ol class="timeline">
-        <li><span class="when"><span data-l="fr">Depuis 2026</span><span data-l="en">2026 –</span></span><div><h3>ENSEEIHT (N7), Toulouse INP</h3><p><span data-l="fr">Diplôme d’ingénieur, Sciences du Numérique</span><span data-l="en">Engineering degree, Sciences du Numérique (Digital Sciences)</span></p><p class="place">Toulouse, France</p></div></li>
-        <li><span class="when">2024 – 2026</span><div><h3><span data-l="fr">Classes préparatoires (CPGE)</span><span data-l="en">Preparatory classes (CPGE)</span></h3><p><span data-l="fr">Mathématiques et physique, Lycée Omar Ibn Abdelaziz</span><span data-l="en">Mathematics and physics, Lycée Omar Ibn Abdelaziz</span></p><p class="place"><span data-l="fr">Oujda, Maroc</span><span data-l="en">Oujda, Morocco</span></p></div></li>
-        <li><span class="when">2023 – 2024</span><div><h3><span data-l="fr">Baccalauréat Sciences Mathématiques</span><span data-l="en">Baccalauréat in Mathematical Sciences</span></h3><p><span data-l="fr">Mention Très Bien, Lycée Moulay Ismail</span><span data-l="en">Très Bien (highest honors), Lycée Moulay Ismail</span></p><p class="place"><span data-l="fr">Driouch, Maroc</span><span data-l="en">Driouch, Morocco</span></p></div></li>
-      </ol>
-      <div>
-        <p class="sub"><span data-l="fr">Cours à l’N7 · 1re année Sciences du Numérique</span><span data-l="en">Courses at N7 · First year, Sciences du Numérique</span></p>
-        <div class="courses">
-          <div class="sem">
-            <h3><span data-l="fr">Semestre 5</span><span data-l="en">Semester 5</span> <span class="sem-state"><span data-l="fr">en cours</span><span data-l="en">in progress</span></span></h3>
-            <dl>
-              <dt><span data-l="fr">Socle commun informatique</span><span data-l="en">Core computer science</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Architecture des ordinateurs 1</span><span data-l="en">Computer architecture 1</span></li><li><span data-l="fr">Programmation impérative 1</span><span data-l="en">Imperative programming 1</span></li><li><span data-l="fr">Langage C</span><span data-l="en">C language</span></li></ul></dd>
-              <dt><span data-l="fr">Modélisation et programmation</span><span data-l="en">Modeling and programming</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Modélisation</span><span data-l="en">Modeling</span></li><li><span data-l="fr">Programmation impérative 2</span><span data-l="en">Imperative programming 2</span></li></ul></dd>
-              <dt><span data-l="fr">Traitement du signal et automatique</span><span data-l="en">Signal processing and control</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Traitement du signal</span><span data-l="en">Signal processing</span></li><li><span data-l="fr">Automatique</span><span data-l="en">Control theory</span></li></ul></dd>
-              <dt><span data-l="fr">Intégration et probabilités</span><span data-l="en">Integration and probability</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Intégration et applications</span><span data-l="en">Integration and applications</span></li><li><span data-l="fr">Probabilités</span><span data-l="en">Probability</span></li></ul></dd>
-              <dt><span data-l="fr">Analyse numérique et statistiques</span><span data-l="en">Numerical analysis and statistics</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Optimisation et EDP</span><span data-l="en">Optimization and PDEs</span></li><li><span data-l="fr">Statistiques</span><span data-l="en">Statistics</span></li></ul></dd>
-            </dl>
-          </div>
-          <div class="sem">
-            <h3><span data-l="fr">Semestre 6</span><span data-l="en">Semester 6</span> <span class="sem-state"><span data-l="fr">à venir</span><span data-l="en">upcoming</span></span></h3>
-            <dl>
-              <dt><span data-l="fr">Technologie objet</span><span data-l="en">Object-oriented technology</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Programmation orientée objet</span><span data-l="en">Object-oriented programming</span></li></ul></dd>
-              <dt><span data-l="fr">Architecture et systèmes</span><span data-l="en">Architecture and systems</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Systèmes d’exploitation</span><span data-l="en">Operating systems</span></li><li><span data-l="fr">Architecture des ordinateurs 2</span><span data-l="en">Computer architecture 2</span></li><li><span data-l="fr">Langage C 2</span><span data-l="en">C language 2</span></li></ul></dd>
-              <dt><span data-l="fr">Réseaux</span><span data-l="en">Networks</span></dt>
-              <dd><ul class="chips"><li>Internet</li><li><span data-l="fr">Réseaux locaux</span><span data-l="en">Local area networks</span></li></ul></dd>
-              <dt><span data-l="fr">Calcul scientifique et analyse de données</span><span data-l="en">Scientific computing and data analysis</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Calcul scientifique</span><span data-l="en">Scientific computing</span></li><li><span data-l="fr">Analyse de données</span><span data-l="en">Data analysis</span></li><li><span data-l="fr">Projet</span><span data-l="en">Project</span></li></ul></dd>
-              <dt><span data-l="fr">Télécommunications</span><span data-l="en">Telecommunications</span></dt>
-              <dd><ul class="chips"><li><span data-l="fr">Télécommunications</span><span data-l="en">Telecommunications</span></li></ul></dd>
-            </dl>
-          </div>
-        </div>
-        <p class="note-sm"><span data-l="fr">Les deux semestres comprennent aussi anglais professionnel, allemand (LV2), sport et un module carrières et management.</span><span data-l="en">Both semesters also include professional English, German (second language), sport and a careers and management module.</span></p>
-      </div>
-      <div class="cta" style="margin-top:0">
-        <a class="btn solid" href="assets/cv-ibrahim-ben-yakhlef-fr.pdf" download><span data-l="fr">CV en français (PDF)</span><span data-l="en">Résumé in French (PDF)</span></a>
-        <a class="btn solid" href="assets/resume-ibrahim-ben-yakhlef-en.pdf" download><span data-l="fr">CV en anglais (PDF)</span><span data-l="en">Résumé in English (PDF)</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/ibrahim-ben-yakhlef-358708281" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+<!-- ================= ARCADE ================= -->
+<section class="chapter" id="arcade">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">L’<em>Arcade</em></span><span data-l="en">The <em>Arcade</em></span></h2>
+      <p><span data-l="fr">Deux jeux écrits à la main en JavaScript, sans moteur. Insère une pièce imaginaire.</span><span data-l="en">Two games hand-written in JavaScript, no engine. Insert an imaginary coin.</span></p>
+    </div>
+    <div class="arcade">
+      <article class="cab snake reveal tilt">
+        <div class="marquee">POCKET SNAKE</div>
+        <div class="bezel"><canvas id="snake-screen" width="320" height="240" aria-hidden="true"></canvas></div>
+        <h3>Pocket Snake</h3>
+        <p><span data-l="fr">Le jeu Snake classique, recréé en HTML, CSS et JavaScript sans aucune bibliothèque, avec l’allure d’une console portable à écran LCD. Il se joue au clavier sur ordinateur et au doigt sur téléphone.</span><span data-l="en">The classic Snake game rebuilt in plain HTML, CSS and JavaScript with no libraries, styled like a handheld console with an LCD screen. It plays with the keyboard on a computer and by touch on a phone.</span></p>
+        <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Canvas</li></ul>
+        <div class="row"><a class="btn solid" href="https://ibrahimben10.github.io/pocket-snake/" target="_blank" rel="noopener"><span data-l="fr">Jouer</span><span data-l="en">Play</span> <span class="arr" aria-hidden="true">▶</span></a></div>
+        <details class="more"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
+          <li><span data-l="fr">Boucle de jeu à pas fixe avec <code>requestAnimationFrame</code> et rendu sur Canvas.</span><span data-l="en">Fixed-step game loop with <code>requestAnimationFrame</code> and Canvas rendering.</span></li>
+          <li><span data-l="fr">File d’attente des directions pour éviter les demi-tours impossibles ; détection des collisions.</span><span data-l="en">Direction queue that prevents impossible U-turns; collision detection.</span></li>
+          <li><span data-l="fr">Niveaux de vitesse, bonus à durée limitée, mode « murs traversables », meilleur score sauvegardé.</span><span data-l="en">Speed levels, time-limited bonus food, wrap-around walls mode, saved high score.</span></li>
+          <li><span data-l="fr">Commandes clavier, glissements tactiles et croix directionnelle à l’écran.</span><span data-l="en">Keyboard controls, touch swipes and an on-screen d-pad.</span></li>
+        </ul></details>
+      </article>
+      <article class="cab reveal tilt">
+        <div class="marquee">POCKET PAC-MAN</div>
+        <div class="bezel"><canvas id="maze-screen" width="320" height="240" aria-hidden="true"></canvas></div>
+        <h3>Pocket Pac-Man</h3>
+        <p><span data-l="fr">Un jeu indépendant inspiré du classique arcade Pac-Man : explore un labyrinthe, collecte les pac-gommes et échappe aux fantômes. Réalisé en HTML, CSS et JavaScript, avec assistance IA.</span><span data-l="en">An independent game inspired by the Pac-Man arcade classic: explore a maze, collect pellets and escape ghosts. Built with HTML, CSS and JavaScript with AI assistance.</span></p>
+        <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Canvas</li></ul>
+        <div class="row"><a class="btn solid" href="pocket-pacman/?v=2" target="_blank" rel="noopener"><span data-l="fr">Jouer</span><span data-l="en">Play</span> <span class="arr" aria-hidden="true">▶</span></a></div>
+        <details class="more"><summary><span data-l="fr">Détails techniques</span><span data-l="en">Technical details</span></summary><ul>
+          <li><span data-l="fr">Labyrinthe sur grille, collisions et recherche de chemin en largeur pour les fantômes.</span><span data-l="en">Grid maze, collision detection and breadth-first pathfinding for ghosts.</span></li>
+          <li><span data-l="fr">Quatre comportements de fantômes, bonus de fruits, combos, trois vies, difficulté progressive et record local.</span><span data-l="en">Four ghost behaviors, bonus fruit, combos, three lives, progressive difficulty and local high score.</span></li>
+          <li><span data-l="fr">Animations fluides, effets sonores optionnels, clavier, commandes tactiles et interface bilingue.</span><span data-l="en">Smooth animations, optional sound effects, keyboard, touch controls and bilingual interface.</span></li>
+        </ul></details>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="band" id="mobility">
-  <div class="inner">
-    <div class="label"><span class="tag">04</span><h2><span data-l="fr">Mobilité</span><span data-l="en">Mobility</span></h2></div>
-    <div class="content">
-      <div class="mobility">
-        <div>
-          <p><span data-l="fr">Après le Maroc et la France, je suis intéressé par une mobilité en Amérique du Nord, dans le cadre de mes études ou d’une expérience professionnelle.</span><span data-l="en">After Morocco and France, I am interested in a mobility in North America, as part of my studies or a professional experience.</span></p>
-          <div class="dest"><span><span data-l="fr">États-Unis</span><span data-l="en">United States</span></span><span>Canada</span></div>
-        </div>
-        <div>
-          <p class="sub"><span data-l="fr">Langues</span><span data-l="en">Languages</span></p>
-          <ul class="langs">
-            <li><span><span data-l="fr">Arabe</span><span data-l="en">Arabic</span></span><span class="lvl"><span data-l="fr">Langue maternelle</span><span data-l="en">Native</span></span><span class="meter"><i style="width:100%"></i></span></li>
-            <li><span><span data-l="fr">Français</span><span data-l="en">French</span></span><span class="lvl"><span data-l="fr">Courant, professionnel</span><span data-l="en">Professional working</span></span><span class="meter"><i style="width:85%"></i></span></li>
-            <li><span><span data-l="fr">Anglais</span><span data-l="en">English</span></span><span class="lvl"><span data-l="fr">Courant, professionnel</span><span data-l="en">Professional working</span></span><span class="meter"><i style="width:85%"></i></span></li>
-            <li><span><span data-l="fr">Allemand</span><span data-l="en">German</span></span><span class="lvl"><span data-l="fr">Débutant · LV2 à l’N7</span><span data-l="en">Elementary · learning at N7</span></span><span class="meter"><i style="width:20%"></i></span></li>
-          </ul>
-        </div>
+<!-- ================= JOURNEY ================= -->
+<section class="chapter" id="journey">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Le <em>Parcours</em></span><span data-l="en">The <em>Journey</em></span></h2>
+      <p><span data-l="fr">De Driouch à Toulouse, en trois actes.</span><span data-l="en">From Driouch to Toulouse, in three acts.</span></p>
+    </div>
+    <div class="journey">
+      <div class="scene">
+        <div class="year" aria-hidden="true">2023</div>
+        <div class="what"><h3><span data-l="fr">Baccalauréat Sciences Mathématiques</span><span data-l="en">Baccalauréat in Mathematical Sciences</span></h3><p><span data-l="fr">Mention Très Bien, Lycée Moulay Ismail</span><span data-l="en">Très Bien (highest honors), Lycée Moulay Ismail</span></p><p class="place"><span data-l="fr">Driouch, Maroc · 2023 – 2024</span><span data-l="en">Driouch, Morocco · 2023 – 2024</span></p><span class="tag"><span data-l="fr">Acte I · Les fondations</span><span data-l="en">Act I · Foundations</span></span></div>
       </div>
+      <div class="scene">
+        <div class="year" aria-hidden="true">2024</div>
+        <div class="what"><h3><span data-l="fr">Classes préparatoires (CPGE)</span><span data-l="en">Preparatory classes (CPGE)</span></h3><p><span data-l="fr">Mathématiques et physique, Lycée Omar Ibn Abdelaziz</span><span data-l="en">Mathematics and physics, Lycée Omar Ibn Abdelaziz</span></p><p class="place"><span data-l="fr">Oujda, Maroc · 2024 – 2026</span><span data-l="en">Oujda, Morocco · 2024 – 2026</span></p><span class="tag"><span data-l="fr">Acte II · L’exigence</span><span data-l="en">Act II · Rigor</span></span></div>
+      </div>
+      <div class="scene">
+        <div class="year" aria-hidden="true">2026</div>
+        <div class="what"><h3>ENSEEIHT (N7), Toulouse INP</h3><p><span data-l="fr">Diplôme d’ingénieur, Sciences du Numérique</span><span data-l="en">Engineering degree, Sciences du Numérique (Digital Sciences)</span></p><p class="place"><span data-l="fr">Toulouse, France · depuis 2026</span><span data-l="en">Toulouse, France · 2026 –</span></p><span class="tag"><span data-l="fr">Acte III · L’ingénierie</span><span data-l="en">Act III · Engineering</span></span></div>
+      </div>
+    </div>
+
+    <h3 class="courses-title reveal"><span data-l="fr">Cours à l’N7 · 1re année Sciences du Numérique</span><span data-l="en">Courses at N7 · First year, Sciences du Numérique</span></h3>
+    <div class="courses">
+      <div class="sem reveal">
+        <h3><span data-l="fr">Semestre 5</span><span data-l="en">Semester 5</span> <small><span data-l="fr">en cours</span><span data-l="en">in progress</span></small></h3>
+        <dl>
+          <dt><span data-l="fr">Socle commun informatique</span><span data-l="en">Core computer science</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Architecture des ordinateurs 1</span><span data-l="en">Computer architecture 1</span></li><li><span data-l="fr">Programmation impérative 1</span><span data-l="en">Imperative programming 1</span></li><li><span data-l="fr">Langage C</span><span data-l="en">C language</span></li></ul></dd>
+          <dt><span data-l="fr">Modélisation et programmation</span><span data-l="en">Modeling and programming</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Modélisation</span><span data-l="en">Modeling</span></li><li><span data-l="fr">Programmation impérative 2</span><span data-l="en">Imperative programming 2</span></li></ul></dd>
+          <dt><span data-l="fr">Traitement du signal et automatique</span><span data-l="en">Signal processing and control</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Traitement du signal</span><span data-l="en">Signal processing</span></li><li><span data-l="fr">Automatique</span><span data-l="en">Control theory</span></li></ul></dd>
+          <dt><span data-l="fr">Intégration et probabilités</span><span data-l="en">Integration and probability</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Intégration et applications</span><span data-l="en">Integration and applications</span></li><li><span data-l="fr">Probabilités</span><span data-l="en">Probability</span></li></ul></dd>
+          <dt><span data-l="fr">Analyse numérique et statistiques</span><span data-l="en">Numerical analysis and statistics</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Optimisation et EDP</span><span data-l="en">Optimization and PDEs</span></li><li><span data-l="fr">Statistiques</span><span data-l="en">Statistics</span></li></ul></dd>
+        </dl>
+      </div>
+      <div class="sem reveal">
+        <h3><span data-l="fr">Semestre 6</span><span data-l="en">Semester 6</span> <small><span data-l="fr">à venir</span><span data-l="en">upcoming</span></small></h3>
+        <dl>
+          <dt><span data-l="fr">Technologie objet</span><span data-l="en">Object-oriented technology</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Programmation orientée objet</span><span data-l="en">Object-oriented programming</span></li></ul></dd>
+          <dt><span data-l="fr">Architecture et systèmes</span><span data-l="en">Architecture and systems</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Systèmes d’exploitation</span><span data-l="en">Operating systems</span></li><li><span data-l="fr">Architecture des ordinateurs 2</span><span data-l="en">Computer architecture 2</span></li><li><span data-l="fr">Langage C 2</span><span data-l="en">C language 2</span></li></ul></dd>
+          <dt><span data-l="fr">Réseaux</span><span data-l="en">Networks</span></dt>
+          <dd><ul class="chips"><li>Internet</li><li><span data-l="fr">Réseaux locaux</span><span data-l="en">Local area networks</span></li></ul></dd>
+          <dt><span data-l="fr">Calcul scientifique et analyse de données</span><span data-l="en">Scientific computing and data analysis</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Calcul scientifique</span><span data-l="en">Scientific computing</span></li><li><span data-l="fr">Analyse de données</span><span data-l="en">Data analysis</span></li><li><span data-l="fr">Projet</span><span data-l="en">Project</span></li></ul></dd>
+          <dt><span data-l="fr">Télécommunications</span><span data-l="en">Telecommunications</span></dt>
+          <dd><ul class="chips"><li><span data-l="fr">Télécommunications</span><span data-l="en">Telecommunications</span></li></ul></dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note-sm"><span data-l="fr">Les deux semestres comprennent aussi anglais professionnel, allemand (LV2), sport et un module carrières et management.</span><span data-l="en">Both semesters also include professional English, German (second language), sport and a careers and management module.</span></p>
+    <div class="row" style="margin-top:24px">
+      <a class="btn solid" href="assets/cv-ibrahim-ben-yakhlef-fr.pdf" download><span data-l="fr">CV en français (PDF)</span><span data-l="en">Résumé in French (PDF)</span></a>
+      <a class="btn" href="assets/resume-ibrahim-ben-yakhlef-en.pdf" download><span data-l="fr">CV en anglais (PDF)</span><span data-l="en">Résumé in English (PDF)</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/ibrahim-ben-yakhlef-358708281" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
 
-<section class="band" id="engagement">
-  <div class="inner">
-    <div class="label"><span class="tag">05</span><h2><span data-l="fr">Engagement</span><span data-l="en">Engagement</span></h2></div>
-    <div class="content">
-      <div class="cards two">
-        <div class="card"><span class="when">2026 · Toulouse</span><h3>Futur Proche</h3><p><span data-l="fr">Membre engagé de Futur Proche.</span><span data-l="en">Active member of Futur Proche.</span></p></div>
-        <div class="card"><span class="when"><span data-l="fr">2024 – 2026 · Oujda, Maroc</span><span data-l="en">2024 – 2026 · Oujda, Morocco</span></span><h3><span data-l="fr">Club sportif de la CPGE</span><span data-l="en">CPGE sports club</span></h3><p><span data-l="fr">Membre du club sportif pendant les classes préparatoires, au Lycée Omar Ibn Abdelaziz.</span><span data-l="en">Member of the sports club during preparatory classes at Lycée Omar Ibn Abdelaziz.</span></p></div>
-        <div class="card"><span class="when">2026 · ENSEEIHT</span><h3><span data-l="fr">Fresque du Climat</span><span data-l="en">Climate Fresk</span></h3><p><span data-l="fr">Participation à l’atelier de la Fresque du Climat.</span><span data-l="en">Took part in the Climate Fresk (Fresque du Climat) workshop.</span></p></div>
-        <div class="card"><span class="when">2026 · ENSEEIHT</span><h3><span data-l="fr">Procès King Kong</span><span data-l="en">King Kong Trial</span></h3><p><span data-l="fr">Participation au procès King Kong.</span><span data-l="en">Took part in the King Kong Trial (Procès King Kong).</span></p></div>
-        <div class="card"><span class="when"><span data-l="fr">Sept. 2023 · Maroc</span><span data-l="en">Sep 2023 · Morocco</span></span><h3><span data-l="fr">Séisme d’Al Haouz</span><span data-l="en">Al Haouz earthquake</span></h3><p><span data-l="fr">Bénévole lors de l’aide aux sinistrés.</span><span data-l="en">Volunteer in the relief effort.</span></p></div>
-        <div class="card"><span class="when"><span data-l="fr">Maroc</span><span data-l="en">Morocco</span></span><h3><span data-l="fr">Don du sang</span><span data-l="en">Blood donation</span></h3><p><span data-l="fr">Donneur de sang bénévole.</span><span data-l="en">Voluntary blood donor.</span></p></div>
+<!-- ================= BEYOND ================= -->
+<section class="chapter" id="beyond">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2><span data-l="fr">Au-<em>delà</em></span><span data-l="en"><em>Beyond</em></span></h2>
+      <p><span data-l="fr">Les langues, les engagements, et ce qui remplit le temps hors des cours.</span><span data-l="en">Languages, commitments, and what fills the time outside class.</span></p>
+    </div>
+    <div class="beyond">
+      <div class="box reveal" id="mobility">
+        <h3><span data-l="fr">Mobilité</span><span data-l="en">Mobility</span></h3>
+        <p><span data-l="fr">Après le Maroc et la France, je suis intéressé par une mobilité en Amérique du Nord, dans le cadre de mes études ou d’une expérience professionnelle.</span><span data-l="en">After Morocco and France, I am interested in a mobility in North America, as part of my studies or a professional experience.</span></p>
+        <div class="dest"><span><span data-l="fr">États-Unis</span><span data-l="en">United States</span></span><span>Canada</span></div>
       </div>
-      <div>
-        <p class="sub"><span data-l="fr">En dehors des cours</span><span data-l="en">Outside class</span></p>
-        <div class="cards two">
-          <div class="card"><h3>Sport</h3><p><span data-l="fr">Football, natation et randonnée.</span><span data-l="en">Football (soccer), swimming and hiking.</span></p></div>
-          <div class="card"><h3><span data-l="fr">Jeux</span><span data-l="en">Games</span></h3><p><span data-l="fr">Échecs et jeux vidéo.</span><span data-l="en">Chess and video games.</span></p></div>
-          <div class="card"><h3>Culture</h3><p><span data-l="fr">Cinéma et musique.</span><span data-l="en">Cinema and music.</span></p></div>
-          <div class="card"><h3><span data-l="fr">Langues</span><span data-l="en">Languages</span></h3><p><span data-l="fr">Les langues et les échanges culturels.</span><span data-l="en">Languages and cultural exchange.</span></p></div>
-        </div>
+      <div class="box reveal">
+        <h3><span data-l="fr">Langues</span><span data-l="en">Languages</span></h3>
+        <ul class="langs">
+          <li><span><span data-l="fr">Arabe</span><span data-l="en">Arabic</span></span><span class="lvl"><span data-l="fr">Langue maternelle</span><span data-l="en">Native</span></span><span class="meter"><i style="width:100%"></i></span></li>
+          <li><span><span data-l="fr">Français</span><span data-l="en">French</span></span><span class="lvl"><span data-l="fr">Courant, professionnel</span><span data-l="en">Professional working</span></span><span class="meter"><i style="width:85%"></i></span></li>
+          <li><span><span data-l="fr">Anglais</span><span data-l="en">English</span></span><span class="lvl"><span data-l="fr">Courant, professionnel</span><span data-l="en">Professional working</span></span><span class="meter"><i style="width:85%"></i></span></li>
+          <li><span><span data-l="fr">Allemand</span><span data-l="en">German</span></span><span class="lvl"><span data-l="fr">Débutant · LV2 à l’N7</span><span data-l="en">Elementary · learning at N7</span></span><span class="meter"><i style="width:20%"></i></span></li>
+        </ul>
       </div>
+    </div>
+    <h3 class="sub reveal" id="engagement">Engagement</h3>
+    <div class="cards">
+      <div class="card reveal"><span class="when">2026 · Toulouse</span><h3>Futur Proche</h3><p><span data-l="fr">Membre engagé de Futur Proche.</span><span data-l="en">Active member of Futur Proche.</span></p></div>
+      <div class="card reveal"><span class="when"><span data-l="fr">2024 – 2026 · Oujda, Maroc</span><span data-l="en">2024 – 2026 · Oujda, Morocco</span></span><h3><span data-l="fr">Club sportif de la CPGE</span><span data-l="en">CPGE sports club</span></h3><p><span data-l="fr">Membre du club sportif pendant les classes préparatoires, au Lycée Omar Ibn Abdelaziz.</span><span data-l="en">Member of the sports club during preparatory classes at Lycée Omar Ibn Abdelaziz.</span></p></div>
+      <div class="card reveal"><span class="when">2026 · ENSEEIHT</span><h3><span data-l="fr">Fresque du Climat</span><span data-l="en">Climate Fresk</span></h3><p><span data-l="fr">Participation à l’atelier de la Fresque du Climat.</span><span data-l="en">Took part in the Climate Fresk (Fresque du Climat) workshop.</span></p></div>
+      <div class="card reveal"><span class="when">2026 · ENSEEIHT</span><h3><span data-l="fr">Procès King Kong</span><span data-l="en">King Kong Trial</span></h3><p><span data-l="fr">Participation au procès King Kong.</span><span data-l="en">Took part in the King Kong Trial (Procès King Kong).</span></p></div>
+      <div class="card reveal"><span class="when"><span data-l="fr">Sept. 2023 · Maroc</span><span data-l="en">Sep 2023 · Morocco</span></span><h3><span data-l="fr">Séisme d’Al Haouz</span><span data-l="en">Al Haouz earthquake</span></h3><p><span data-l="fr">Bénévole lors de l’aide aux sinistrés.</span><span data-l="en">Volunteer in the relief effort.</span></p></div>
+      <div class="card reveal"><span class="when"><span data-l="fr">Maroc</span><span data-l="en">Morocco</span></span><h3><span data-l="fr">Don du sang</span><span data-l="en">Blood donation</span></h3><p><span data-l="fr">Donneur de sang bénévole.</span><span data-l="en">Voluntary blood donor.</span></p></div>
+    </div>
+    <h3 class="sub reveal"><span data-l="fr">En dehors des cours</span><span data-l="en">Outside class</span></h3>
+    <div class="cards four">
+      <div class="card reveal"><h3>Sport</h3><p><span data-l="fr">Football, natation et randonnée.</span><span data-l="en">Football (soccer), swimming and hiking.</span></p></div>
+      <div class="card reveal"><h3><span data-l="fr">Jeux</span><span data-l="en">Games</span></h3><p><span data-l="fr">Échecs et jeux vidéo.</span><span data-l="en">Chess and video games.</span></p></div>
+      <div class="card reveal"><h3>Culture</h3><p><span data-l="fr">Cinéma et musique.</span><span data-l="en">Cinema and music.</span></p></div>
+      <div class="card reveal"><h3><span data-l="fr">Langues</span><span data-l="en">Languages</span></h3><p><span data-l="fr">Les langues et les échanges culturels.</span><span data-l="en">Languages and cultural exchange.</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="contact">
-  <div class="inner">
-    <div class="label"><span class="tag">06</span><h2>Contact</h2></div>
-    <div class="content">
-      <div class="contact-list">
-        <div class="contact-item"><span class="k">Email</span><span class="v" id="c-mail">ibrahimben930@gmail.com</span><button type="button" class="copy" data-copy="c-mail"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
-        <div class="contact-item"><span class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></span><span class="v" id="c-tel">+33 7 53 14 48 54</span><button type="button" class="copy" data-copy="c-tel"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
-        <div class="contact-item"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/ibrahim-ben-yakhlef-358708281" target="_blank" rel="noopener">ibrahim-ben-yakhlef</a></div>
-        <div class="contact-item js-github-card" hidden><span class="k">GitHub</span><a class="v js-github" href="#" target="_blank" rel="noopener">GitHub</a></div>
-      </div>
+<!-- ================= CONTACT ================= -->
+<section class="chapter" id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2 class="big"><span data-l="fr">Écrivons la <em>suite</em>.</span><span data-l="en">Let’s write <em>what comes next</em>.</span></h2>
+      <p style="color:var(--soft);margin-top:18px;max-width:30em"><span data-l="fr">Stage, projet, question sur un de mes travaux : je réponds volontiers.</span><span data-l="en">An internship, a project, a question about my work: I am glad to answer.</span></p>
+    </div>
+    <div class="contact-list reveal">
+      <div class="citem"><div><span class="k">Email</span><a class="v" id="c-mail" href="mailto:ibrahimben930@gmail.com">ibrahimben930@gmail.com</a></div><button type="button" class="copy" data-copy="c-mail"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
+      <div class="citem"><div><span class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></span><a class="v" id="c-tel" href="tel:+33753144854">+33 7 53 14 48 54</a></div><button type="button" class="copy" data-copy="c-tel"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
+      <div class="citem"><div><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/ibrahim-ben-yakhlef-358708281" target="_blank" rel="noopener">ibrahim-ben-yakhlef</a></div></div>
+      <div class="citem"><div><span class="k">GitHub</span><a class="v" href="https://github.com/ibrahimben10" target="_blank" rel="noopener">github.com/ibrahimben10</a></div></div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="inner"><span>© 2026 Ibrahim Ben Yakhlef</span><span>ENSEEIHT · Toulouse</span></div>
+  <div class="wrap"><span>© 2026 Ibrahim Ben Yakhlef · ENSEEIHT · Toulouse</span><span><span data-l="fr">Palette : <kbd class="kbd-k">Ctrl K</kbd> · Terminal : <kbd>`</kbd></span><span data-l="en">Palette: <kbd class="kbd-k">Ctrl K</kbd> · Terminal: <kbd>`</kbd></span></span></div>
 </footer>
 
-<script>
-/* ===== À REMPLIR / TO FILL IN =====
-   Ton nom d'utilisateur GitHub, par ex. "ibrahim-by". Laisse "" pour cacher les boutons GitHub.
-   Pour lier un projet à son dépôt, mets le nom du dépôt (ex. "tipe-ecg"). */
-var GITHUB_USER = "ibrahimben10";
-var REPOS = { tipe: "", pim: "", snake: "" };
-/* Vidéo / Video : la section reste cachée tant qu'il n'y a pas de vidéo.
-   Option 1 : dépose ta vidéo dans assets/ sous le nom video.mp4 (rien à changer ici).
-   Option 2 : vidéo YouTube : mets ici son identifiant, par ex. "dQw4w9WgXcQ"
-   (la partie après "watch?v=" ou après "youtu.be/"). */
-var VIDEO_FILE = "assets/video.mp4";
-var VIDEO_YOUTUBE_ID = "hscuQ_mhBp4";
-var VIDEO_VERTICAL = true; /* true pour un Short (format vertical 9:16) */
-/* ================================== */
-(function(){
-  var section = document.getElementById('video');
-  var frame = document.querySelector('.js-video-frame');
-  if (!section || !frame) return;
-  if (VIDEO_VERTICAL) frame.classList.add('vertical');
-  if (VIDEO_YOUTUBE_ID) {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VIDEO_YOUTUBE_ID) + '?rel=0';
-    f.title = 'Vidéo de présentation / Introduction video';
-    f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    f.allowFullscreen = true;
-    f.loading = 'lazy';
-    frame.appendChild(f);
-    section.hidden = false;
-  } else if (VIDEO_FILE) {
-    var v = document.createElement('video');
-    v.controls = true; v.preload = 'metadata'; v.playsInline = true;
-    v.addEventListener('loadedmetadata', function(){ section.hidden = false; });
-    v.src = VIDEO_FILE;
-    frame.appendChild(v);
-  }
-})();
-(function(){
-  var root = document.documentElement;
-  function setLang(l){
-    root.lang = l;
-    document.getElementById('lang-fr').setAttribute('aria-pressed', l === 'fr');
-    document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
-    try { localStorage.setItem('lang', l); } catch(e){}
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch(e){}
-  var nav = (navigator.language || 'fr').slice(0,2);
-  setLang(saved || (nav === 'fr' ? 'fr' : 'en'));
+<!-- command palette -->
+<dialog class="palette" id="palette" aria-label="Palette de commandes / Command palette">
+  <input id="palette-input" type="text" autocomplete="off" spellcheck="false" aria-label="Commande / Command" aria-controls="palette-list" aria-autocomplete="list">
+  <ul id="palette-list" role="listbox"></ul>
+  <div class="hint"><span data-l="fr">↑ ↓ pour choisir · Entrée pour lancer · Échap pour fermer</span><span data-l="en">↑ ↓ to choose · Enter to run · Esc to close</span></div>
+</dialog>
 
-  // Light / dark mode: follows the system until the visitor picks one, then remembers it
-  var themeBtn = document.getElementById('theme-toggle');
-  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem('theme'); } catch(e){}
-  function applyTheme(t){
-    root.setAttribute('data-theme', t);
-    var dark = t === 'dark';
-    themeBtn.setAttribute('aria-pressed', dark);
-    themeBtn.setAttribute('aria-label', dark ? 'Mode clair / Light mode' : 'Mode sombre / Dark mode');
-  }
-  applyTheme(savedTheme || (mq && mq.matches ? 'dark' : 'light'));
-  themeBtn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try { localStorage.setItem('theme', next); } catch(e){}
-  });
-  if (mq && mq.addEventListener) mq.addEventListener('change', function(e){
-    var s = null; try { s = localStorage.getItem('theme'); } catch(err){}
-    if (!s) applyTheme(e.matches ? 'dark' : 'light');
-  });
-  document.querySelectorAll('.lang button').forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.set); });
-  });
+<!-- hidden terminal -->
+<dialog class="tdlg" id="terminal" aria-label="Terminal">
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>ibrahim@n7 : ~</span></div>
+    <pre id="t-out" aria-live="polite"></pre>
+    <form id="t-form" autocomplete="off"><label for="t-in">$</label><input id="t-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande / Command"></form>
+  </div>
+</dialog>
 
-  if (GITHUB_USER) {
-    var url = 'https://github.com/' + GITHUB_USER;
-    document.querySelectorAll('.js-github').forEach(function(a){ a.href = url; a.hidden = false; a.textContent = a.closest('.contact-item') ? 'github.com/' + GITHUB_USER : 'GitHub'; });
-    var card = document.querySelector('.js-github-card'); if (card) card.hidden = false;
-    document.querySelectorAll('.js-links').forEach(function(box){
-      var repo = REPOS[box.dataset.repo];
-      if (!repo) return;
-      var a = document.createElement('a');
-      a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
-      a.href = url + '/' + repo; a.textContent = 'Code';
-      box.appendChild(a);
-    });
-  }
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  document.querySelectorAll('.copy').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var el = document.getElementById(btn.dataset.copy);
-      var text = el.textContent.trim();
-      var done = function(){ var o = btn.innerHTML; btn.textContent = root.lang === 'fr' ? 'Copié' : 'Copied'; setTimeout(function(){ btn.innerHTML = o; }, 1500); };
-      var fallback = function(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-    });
-  });
-})();
-</script>
-
-
-<script>
-(function(){
-var progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
-var links=Array.from(document.querySelectorAll('.nav a[href^="#"]'));var sections=links.map(function(a){return document.getElementById(a.hash.slice(1));}).filter(Boolean);
-var ticking=false;function update(){var max=document.documentElement.scrollHeight-window.innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?window.scrollY/max:0))+')';var current=null;sections.forEach(function(sec){if(sec.getBoundingClientRect().top<=Math.max(145,innerHeight*.28))current=sec.id;});if(max>0&&window.scrollY>=max-4&&sections.length)current=sections[sections.length-1].id;links.forEach(function(a){if(a.hash==='#'+current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});ticking=false;}
-function request(){if(!ticking){ticking=true;requestAnimationFrame(update);}}window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request);window.addEventListener('load',request);request();
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var items=Array.from(document.querySelectorAll('.band:not([hidden]) .label,.project,.skillgroup,.sem,.timeline li,.coding,.contact-item,.card'));
-var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:0});
-items.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal');observer.observe(el);}});document.documentElement.classList.add('reveal-ready');
-})();
-</script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script>
 </body>
 </html>
