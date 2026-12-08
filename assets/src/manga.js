@@ -18,7 +18,7 @@ let renderer = null;
 const canvas = document.createElement("canvas");
 canvas.className = "panels3d";
 canvas.setAttribute("aria-hidden", "true");
-try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: small ? "low-power" : "high-performance" }); }
+try { renderer = new WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: small ? "low-power" : "high-performance" }); }
 catch (e) { renderer = null; }
 if (renderer && hero) start();
 
@@ -35,7 +35,7 @@ const SFX = ["ドン", "ゴゴゴ", "バーン", "シュッ", "ドドド"];
 
 function build() {
   hero.prepend(canvas);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.25 : 2));
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.1, 100);
@@ -152,13 +152,13 @@ function build() {
 
   // ---------- build the panels ----------
   const r = rng(77);
-  const count = small ? 9 : 16;
+  const count = small ? 7 : 16;
   const panels = [];
   const fills = ["paper", "red", "paper", "yellow", "paper", "blue"];
   for (let i = 0; i < count; i++) {
     const aspect = [0.7, 1, 1.35, 1.6, 0.8][Math.floor(r() * 5)];
     const h = 1.2 + r() * 1.3, w = h * aspect;
-    const W = 512, H = Math.round(512 / aspect);
+    const W = small ? 384 : 512, H = Math.round(W / aspect);
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const tex = new CanvasTexture(cv);
     tex.colorSpace = SRGBColorSpace;
@@ -204,7 +204,7 @@ function build() {
   addEventListener("euler", () => { pulse = 1; });
 
   function resize() {
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const w = canvas.clientWidth || hero.clientWidth, h = canvas.clientHeight || hero.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w / h < 0.8 ? 58 : 40;
