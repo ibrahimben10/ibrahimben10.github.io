@@ -302,7 +302,7 @@
     if (navigator.deviceMemory && navigator.deviceMemory < 2) return;
     var c = document.createElement("canvas");
     if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
-    function go3d() { var s = document.createElement("script"); s.type = "module"; s.src = "assets/universe.min.js"; document.body.appendChild(s); }
+    function go3d() { var s = document.createElement("script"); s.type = "module"; s.src = "assets/manga.min.js"; document.body.appendChild(s); }
     if (document.readyState === "complete") setTimeout(go3d, 120); else addEventListener("load", function () { setTimeout(go3d, 120); });
   })();
 })();
