@@ -118,10 +118,10 @@
   /* ---------- builder: tool graph ---------- */
   (function net() {
     var svg = $("#net"); if (!svg) return;
-    var N = [["Python", 70, 60], ["Ada", 190, 40], ["C", 300, 70], ["JavaScript", 120, 150], ["HTML/CSS", 70, 240], ["React", 220, 230],
-      ["Algo", 250, 140], ["Signal", 40, 150], ["Arduino", 150, 250], ["Maths", 320, 200]];
+    var N = [["Python", 212, 134], ["Ada", 43, 137], ["C", 147, 170], ["JavaScript", 220, 22], ["HTML/CSS", 297, 153], ["React", 326, 47],
+      ["Algo", 121, 70], ["Signal", 180, 240], ["Arduino", 288, 213], ["Maths", 86, 182]];
     var E = [[0, 7], [0, 6], [1, 6], [2, 6], [3, 4], [3, 5], [4, 5], [7, 8], [0, 8], [6, 9], [7, 9], [3, 6], [1, 2], [0, 3]];
-    var ns = "http://www.w3.org/2000/svg", ge = $("#net-edges"), gn = $("#net-nodes");
+    var ns = "http://www.w3.org/2000/svg", ge = $("#net-edges"), gn = $("#net-nodes"), nodes = [];
     var lines = E.map(function (e) {
       var l = document.createElementNS(ns, "line");
       l.setAttribute("x1", N[e[0]][1]); l.setAttribute("y1", N[e[0]][2]); l.setAttribute("x2", N[e[1]][1]); l.setAttribute("y2", N[e[1]][2]);
@@ -129,12 +129,17 @@
     });
     N.forEach(function (n, i) {
       var g = document.createElementNS(ns, "g"); g.setAttribute("class", "node"); g.setAttribute("tabindex", "0");
-      var c = document.createElementNS(ns, "circle"); c.setAttribute("cx", n[1]); c.setAttribute("cy", n[2]); c.setAttribute("r", 22);
+      g.setAttribute("role", "img"); g.setAttribute("aria-label", n[0]);
+      var w = Math.max(36, n[0].length * 7.2 + 20), h = 28;
+      var r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", n[1] - w / 2); r.setAttribute("y", n[2] - h / 2); r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("rx", h / 2);
       var tx = document.createElementNS(ns, "text"); tx.setAttribute("x", n[1]); tx.setAttribute("y", n[2] + 4); tx.textContent = n[0];
-      if (n[0].length > 6) tx.style.fontSize = "10.5px";
-      g.appendChild(c); g.appendChild(tx); gn.appendChild(g);
+      g.appendChild(r); g.appendChild(tx); gn.appendChild(g); nodes.push(g);
       var on = function (v) {
-        E.forEach(function (e, j) { var hit = e[0] === i || e[1] === i; lines[j].classList.toggle("hot", v && hit); });
+        E.forEach(function (e, j) {
+          var hit = e[0] === i || e[1] === i; lines[j].classList.toggle("hot", v && hit);
+          if (hit) nodes[e[0] === i ? e[1] : e[0]] && nodes[e[0] === i ? e[1] : e[0]].classList.toggle("near", v);
+        });
         g.classList.toggle("hot", v);
       };
       g.addEventListener("pointerenter", function () { on(true); }); g.addEventListener("pointerleave", function () { on(false); });
