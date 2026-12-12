@@ -215,12 +215,15 @@ section{position:relative}
 .term .cursor{display:inline-block; width:.6em; height:1.1em; background:#FFD23F; vertical-align:-3px; animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .netbox{border:var(--bw) solid var(--stroke); border-radius:var(--r); background:var(--surface); padding:22px; display:flex; flex-direction:column}
-.netbox svg{flex:1; min-height:260px}
+.netbox svg{width:100%; height:auto; flex:none; margin:auto 0; overflow:visible}
 .netbox .edge{stroke:var(--line2); stroke-width:2}
 .netbox .edge.hot{stroke:var(--red); stroke-width:3}
-.netbox .node circle{fill:var(--surface); stroke:var(--stroke); stroke-width:2.5; transition:fill .2s}
+.netbox .node rect{fill:var(--surface); stroke:var(--stroke); stroke-width:2.5; transition:fill .2s}
+.netbox .node{cursor:default; outline:none}
 .netbox .node text{fill:var(--ink); font:700 11px var(--body); text-anchor:middle}
-.netbox .node:hover circle,.netbox .node.hot circle{fill:var(--yellow)}
+.netbox .node:hover rect,.netbox .node.hot rect{fill:var(--yellow)}
+.netbox .node.near rect{fill:var(--line2)}
+.netbox .node:focus-visible rect{stroke:var(--red)}
 .netbox p{color:var(--soft); font-size:14.5px; margin-top:12px}
 @media (max-width:860px){.builder{grid-template-columns:minmax(0,1fr)}}
 
